@@ -35,6 +35,7 @@ const formattedAbilities = computed(() => {
 
 const classImagePath = computed(() => {
   if (!props.card.class) return ''
+  if (props.card.class === 'Moment' || props.card.class === 'Favour') return ''
   const safeName = props.card.class.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')
   return `/classes/${safeName}.png`
 })
@@ -61,6 +62,19 @@ const power2ImagePath = computed(() => {
   if (!props.card.power2) return ''
   const safeName = props.card.power2.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')
   return `/powers/${safeName}.png`
+})
+
+const keywordsString = computed(() => {
+  const parts = [props.card.ancestry, props.card.class, props.card.faction].filter(p => p && String(p).trim() !== '')
+  return parts.join(' \u2022 ')
+})
+
+const defaultManaImage = computed(() => {
+  return props.card.manaImage || '/mana_crystal_silver_1784118155349.png'
+})
+
+const defaultCopyright = computed(() => {
+  return props.card.copyrightText || 'E&T wedding, 2026'
 })
 
 const themeStyles = computed(() => {
@@ -96,10 +110,32 @@ const themeStyles = computed(() => {
       '--keyword-bg': '#451a03'
     },
     slate: {
-      '--name-bg-top': 'rgba(71, 85, 105, 0)',
-      '--name-bg-mid': 'rgba(71, 85, 105, 1)',
-      '--name-bg-bot': 'rgba(51, 65, 85, 1)',
-      '--keyword-bg': '#1e293b'
+      '--card-border': '#2f3640',
+      '--name-bg-top': 'rgba(47, 54, 64, 0)',
+      '--name-bg-mid': 'rgba(47, 54, 64, 1)',
+      '--name-bg-bot': 'rgba(25, 29, 34, 1)',
+      '--keyword-bg': '#718093'
+    },
+    teal: {
+      '--card-border': '#004d40',
+      '--name-bg-top': 'rgba(0, 77, 64, 0)',
+      '--name-bg-mid': 'rgba(0, 77, 64, 1)',
+      '--name-bg-bot': 'rgba(0, 51, 43, 1)',
+      '--keyword-bg': '#00897b'
+    },
+    bronze: {
+      '--card-border': '#5d4037',
+      '--name-bg-top': 'rgba(93, 64, 55, 0)',
+      '--name-bg-mid': 'rgba(93, 64, 55, 1)',
+      '--name-bg-bot': 'rgba(62, 39, 35, 1)',
+      '--keyword-bg': '#8d6e63'
+    },
+    orange: {
+      '--card-border': '#c2410c',
+      '--name-bg-top': 'rgba(234, 88, 12, 0)',
+      '--name-bg-mid': 'rgba(234, 88, 12, 1)',
+      '--name-bg-bot': 'rgba(194, 65, 12, 1)',
+      '--keyword-bg': '#7c2d12'
     }
   }
   return themes[props.card.theme as keyof typeof themes] || themes.purple
@@ -121,22 +157,21 @@ const themeStyles = computed(() => {
 
         <!-- Emblems (Yellow Circles Left) -->
         <div class="icon-stack">
-          <div class="stacked-icon" title="Class">
-            <img :src="classImagePath" alt="Class" v-if="classImagePath" />
+          <div class="stacked-icon" title="Class" v-if="classImagePath">
+            <img :src="classImagePath" alt="Class" />
           </div>
-          <div class="stacked-icon" title="Faction">
-            <img :src="factionImagePath" alt="Faction" v-if="factionImagePath" />
+          <div class="stacked-icon" title="Faction" v-if="factionImagePath">
+            <img :src="factionImagePath" alt="Faction" />
           </div>
-          <div class="stacked-icon" title="Ancestry">
-            <img :src="ancestryImagePath" alt="Ancestry" v-if="ancestryImagePath" />
+          <div class="stacked-icon" title="Ancestry" v-if="ancestryImagePath">
+            <img :src="ancestryImagePath" alt="Ancestry" />
           </div>
         </div>
       </div>
 
       <!-- Mana Gem (Blue Top Left) -->
       <div class="mana-crystal">
-        <img :src="card.manaImage" alt="Mana" class="mana-img" v-if="card.manaImage" />
-        <div class="mana-bg" v-else></div>
+        <img :src="defaultManaImage" alt="Mana" class="mana-img" />
         <span class="mana-number">{{ card.manaCost }}</span>
       </div>
 
@@ -150,18 +185,18 @@ const themeStyles = computed(() => {
           
           <!-- Vibe/Stamina Icons -->
           <div class="stats-container">
-            <div class="stat-flat vibe-stat">
+            <div class="stat-flat vibe-stat" v-if="card.vibe && String(card.vibe) !== '0'">
               <span class="stat-number">{{ card.vibe }}</span>
             </div>
-            <div class="stat-flat stamina-stat">
+            <div class="stat-flat stamina-stat" v-if="card.stamina && String(card.stamina) !== '0'">
               <span class="stat-number">{{ card.stamina }}</span>
             </div>
           </div>
         </div>
         
-        <div class="keywords-bar">
+        <div class="keywords-bar" v-if="keywordsString">
           <span class="keyword-text">
-            {{ card.ancestry }} &bull; {{ card.class }} &bull; {{ card.faction }}
+            {{ keywordsString }}
           </span>
         </div>
       </div>
@@ -183,9 +218,9 @@ const themeStyles = computed(() => {
       </div>
 
       <!-- 4. Meta Data Section (Brown Box) -->
-      <div class="meta-data-section">
-        <span class="rarity-text">{{ card.rarity }}</span>
-        <span class="copyright-text">{{ card.copyrightText }}</span>
+      <div class="meta-section">
+        <span class="set-text">{{ card.rarity }}</span>
+        <span class="copyright-text">{{ defaultCopyright }}</span>
       </div>
 
     </div>

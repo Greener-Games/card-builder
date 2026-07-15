@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { reactive, ref } from 'vue'
 import CardEditor from './components/CardEditor.vue'
 import CardPreview from './components/CardPreview.vue'
+import CardGrid from './components/CardGrid.vue'
+
+const currentView = ref('editor')
 
 // Global state for the card
 const cardData = reactive({
@@ -34,14 +37,21 @@ const cardData = reactive({
   <div class="app-container">
     <header class="top-nav">
       <h1>TCG Builder</h1>
+      <div class="nav-buttons">
+        <button :class="{ active: currentView === 'editor' }" @click="currentView = 'editor'">Editor</button>
+        <button :class="{ active: currentView === 'grid' }" @click="currentView = 'grid'">Grid View</button>
+      </div>
     </header>
-    <main class="builder-layout">
+    <main class="builder-layout" v-if="currentView === 'editor'">
       <section class="editor-pane">
         <CardEditor :card="cardData" />
       </section>
       <section class="preview-pane">
         <CardPreview :card="cardData" />
       </section>
+    </main>
+    <main class="grid-layout" v-else>
+      <CardGrid />
     </main>
   </div>
 </template>
@@ -57,6 +67,35 @@ const cardData = reactive({
   padding: 1rem 2rem;
   background-color: var(--bg-panel);
   border-bottom: 1px solid var(--gold-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-buttons button {
+  background: transparent;
+  border: 1px solid var(--gold-dark);
+  color: var(--silver-light);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  transition: all 0.2s;
+}
+
+.nav-buttons button:hover {
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--gold-light);
+}
+
+.nav-buttons button.active {
+  background: var(--gold-dark);
+  color: #fff;
 }
 
 .top-nav h1 {
@@ -66,10 +105,14 @@ const cardData = reactive({
   font-size: 1.5rem;
 }
 
-.builder-layout {
+.builder-layout, .grid-layout {
   display: flex;
   flex: 1;
   overflow: hidden;
+}
+
+.grid-layout {
+  background-color: #222;
 }
 
 .editor-pane {

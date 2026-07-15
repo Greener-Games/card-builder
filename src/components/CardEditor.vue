@@ -61,13 +61,16 @@ defineProps<{
     <div class="form-row">
       <div class="form-group">
         <label>Theme Color</label>
-        <select v-model="card.theme">
-          <option value="purple">Purple</option>
-          <option value="red">Red</option>
-          <option value="blue">Blue</option>
-          <option value="green">Green</option>
-          <option value="gold">Gold</option>
-          <option value="slate">Slate</option>
+        <select id="theme" v-model="card.theme">
+          <option value="purple">Purple (Bridal Party)</option>
+          <option value="red">Red (In-Laws)</option>
+          <option value="blue">Blue (Groomsmen)</option>
+          <option value="green">Green (Family)</option>
+          <option value="gold">Gold (The Couple)</option>
+          <option value="slate">Slate (Staff)</option>
+          <option value="orange">Orange (Friends)</option>
+          <option value="teal">Teal (Spells)</option>
+          <option value="bronze">Bronze (Equipment)</option>
         </select>
       </div>
 
@@ -108,7 +111,7 @@ defineProps<{
           <option value="Family">Family</option>
           <option value="In-Laws">In-Laws</option>
           <option value="Staff">Staff</option>
-          <option value="Plus-Ones">Plus-Ones</option>
+          <option value="Friends">Friends</option>
         </select>
       </div>
       <div class="form-group">
