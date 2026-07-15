@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --font-heading: 'Cinzel Decorative', serif;
+  --font-body: 'Inter', sans-serif;
+  
+  --bg-dark: #121212;
+  --bg-panel: #1e1e1e;
+  
+  --gold-light: #fbeea0;
+  --gold-primary: #d4af37;
+  --gold-dark: #997a00;
+  
+  --silver-light: #e0e0e0;
+  --silver-dark: #8c8c8c;
+  
+  --mana-blue: #1e90ff;
+  --mana-glow: #87cefa;
+  
+  --health-red: #d32f2f;
+  --health-glow: #ff5252;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-dark);
+  color: #fff;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-primary);
+}
