@@ -10,7 +10,6 @@ const props = defineProps<{
     imageScale: number
     imageOffsetX: number
     imageOffsetY: number
-    theme: string
     class: string
     faction: string
     ancestry: string
@@ -62,6 +61,12 @@ const power2ImagePath = computed(() => {
   if (!props.card.power2) return ''
   const safeName = props.card.power2.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')
   return `/powers/${safeName}.png`
+})
+
+const rarityImagePath = computed(() => {
+  if (!props.card.rarity) return ''
+  const safeName = props.card.rarity.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')
+  return `/rarity/${safeName}.png`
 })
 
 const keywordsString = computed(() => {
@@ -138,7 +143,26 @@ const themeStyles = computed(() => {
       '--keyword-bg': '#7c2d12'
     }
   }
-  return themes[props.card.theme as keyof typeof themes] || themes.purple
+
+  const factionMap: Record<string, string> = {
+    "Bride": "gold",
+    "Groom": "gold",
+    "Bridal Party": "purple",
+    "Groomsmen": "blue",
+    "Family": "green",
+    "In-Laws": "red",
+    "Staff": "slate",
+    "Friends": "orange"
+  }
+
+  let themeKey = factionMap[props.card.faction]
+  if (!themeKey) {
+    if (props.card.class === "Moment") themeKey = "teal"
+    else if (props.card.class === "Favour") themeKey = "bronze"
+    else themeKey = "purple"
+  }
+
+  return themes[themeKey as keyof typeof themes] || themes.purple
 })
 </script>
 
@@ -218,8 +242,8 @@ const themeStyles = computed(() => {
       </div>
 
       <!-- 4. Meta Data Section (Brown Box) -->
-      <div class="meta-section">
-        <span class="set-text">{{ card.rarity }}</span>
+      <div class="meta-data-section">
+        <img :src="rarityImagePath" alt="Rarity" class="rarity-icon" v-if="rarityImagePath" />
         <span class="copyright-text">{{ defaultCopyright }}</span>
       </div>
 
@@ -567,6 +591,12 @@ const themeStyles = computed(() => {
   justify-content: space-between;
   align-items: center;
   border-top: 1px solid #333;
+}
+
+.rarity-icon {
+  height: 14px;
+  width: auto;
+  object-fit: contain;
 }
 
 .rarity-text, .copyright-text {

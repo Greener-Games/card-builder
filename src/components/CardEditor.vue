@@ -60,21 +60,6 @@ defineProps<{
     </div>
     <div class="form-row">
       <div class="form-group">
-        <label>Theme Color</label>
-        <select id="theme" v-model="card.theme">
-          <option value="purple">Purple (Bridal Party)</option>
-          <option value="red">Red (In-Laws)</option>
-          <option value="blue">Blue (Groomsmen)</option>
-          <option value="green">Green (Family)</option>
-          <option value="gold">Gold (The Couple)</option>
-          <option value="slate">Slate (Staff)</option>
-          <option value="orange">Orange (Friends)</option>
-          <option value="teal">Teal (Spells)</option>
-          <option value="bronze">Bronze (Equipment)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
         <label>Pan X</label>
         <input type="range" v-model="card.imageOffsetX" min="-300" max="300" />
       </div>
