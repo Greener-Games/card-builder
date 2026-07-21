@@ -122,14 +122,35 @@ const closeCardModal = () => {
   selectedCard.value = null
 }
 
+const handleKeyDown = (e: KeyboardEvent) => {
+  if (!selectedCard.value) return;
+
+  const currentIndex = cards.value.indexOf(selectedCard.value);
+  if (currentIndex === -1) return;
+
+  if (e.key === 'ArrowRight') {
+    if (currentIndex < cards.value.length - 1) {
+      selectedCard.value = cards.value[currentIndex + 1];
+    }
+  } else if (e.key === 'ArrowLeft') {
+    if (currentIndex > 0) {
+      selectedCard.value = cards.value[currentIndex - 1];
+    }
+  } else if (e.key === 'Escape') {
+    closeCardModal();
+  }
+}
+
 onMounted(() => {
   window.addEventListener('mouseup', handleMouseUp)
   window.addEventListener('mousemove', handleMouseMove)
+  window.addEventListener('keydown', handleKeyDown)
 })
 
 onUnmounted(() => {
   window.removeEventListener('mouseup', handleMouseUp)
   window.removeEventListener('mousemove', handleMouseMove)
+  window.removeEventListener('keydown', handleKeyDown)
 })
 </script>
 
