@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch, nextTick, onMounted } from 'vue'
 
 const props = defineProps<{
   card: {
@@ -29,7 +29,27 @@ const formattedAbilities = computed(() => {
   if (!props.card.abilities) return ''
   let html = props.card.abilities.replace(/\[(.*?)\]/g, '<span class="keyword">[$1]</span>')
   html = html.replace(/\*\*(.*?)\*\*/g, '<span class="named-ability">$1</span>')
+  html = html.replace(/\n/g, '<br/>')
   return html
+})
+
+const textBoxRef = ref<HTMLElement | null>(null)
+const isOverflowing = ref(false)
+
+const checkOverflow = () => {
+  if (textBoxRef.value) {
+    isOverflowing.value = textBoxRef.value.scrollHeight > textBoxRef.value.clientHeight + 2
+  }
+}
+
+watch(() => props.card, () => {
+  nextTick(() => {
+    setTimeout(checkOverflow, 50)
+  })
+}, { deep: true })
+
+onMounted(() => {
+  setTimeout(checkOverflow, 300)
 })
 
 const classImagePath = computed(() => {
@@ -178,7 +198,7 @@ const themeStyles = computed(() => {
 </script>
 
 <template>
-  <div class="card-wrapper" :style="themeStyles">
+  <div class="card-wrapper" :style="themeStyles" :class="{ 'overflow-warning': isOverflowing }">
     <div class="card-frame">
 
       <!-- 1. Graphic Section (Orange Box) -->
@@ -237,7 +257,7 @@ const themeStyles = computed(() => {
       </div>
 
       <!-- 3. Text Box Section (Purple Box) -->
-      <div class="text-box-section">
+      <div class="text-box-section" ref="textBoxRef">
         <div class="abilities-content">
           <p class="abilities-text" v-html="formattedAbilities"></p>
         </div>
@@ -280,6 +300,28 @@ const themeStyles = computed(() => {
 
 .card-wrapper:hover {
   transform: translateY(-10px) rotateX(2deg) rotateY(-2deg);
+}
+
+.card-wrapper.overflow-warning {
+  box-shadow: 0 0 0 4px #dc2626, 0 0 20px rgba(220, 38, 38, 0.8) !important;
+}
+.card-wrapper.overflow-warning::after {
+  content: "OVERFLOW";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: rgba(220, 38, 38, 0.85);
+  border: 6px solid rgba(220, 38, 38, 0.85);
+  padding: 10px 20px;
+  pointer-events: none;
+  z-index: 100;
+  letter-spacing: 5px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  box-shadow: 0 0 15px rgba(0,0,0,0.5), inset 0 0 15px rgba(0,0,0,0.5);
 }
 
 /* Inner Frame (Black border from wireframe) */
@@ -512,6 +554,7 @@ const themeStyles = computed(() => {
   justify-content: flex-start;
   gap: 8px;
   color: #111; /* Dark text for contrast */
+  overflow: hidden;
 }
 
 .text-box-section::before {
