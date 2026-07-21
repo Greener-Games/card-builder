@@ -53,6 +53,7 @@ const lastMouseX = ref(0)
 const lastMouseY = ref(0)
 
 const handleWheel = (e: WheelEvent) => {
+  if (selectedCard.value) return
   e.preventDefault()
   
   const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
@@ -84,6 +85,7 @@ const selectedCard = ref<any>(null)
 const isDragClick = ref(false)
 
 const handleMouseDown = (e: MouseEvent) => {
+  if (selectedCard.value) return
   if (e.button !== 0 && e.button !== 1 && e.button !== 2) return
   isDragging.value = true
   isDragClick.value = false
@@ -92,6 +94,7 @@ const handleMouseDown = (e: MouseEvent) => {
 }
 
 const handleMouseMove = (e: MouseEvent) => {
+  if (selectedCard.value) return
   if (!isDragging.value) return
   
   const deltaX = e.clientX - lastMouseX.value
@@ -194,6 +197,33 @@ onUnmounted(() => {
       <div class="modal-content" @click.stop>
         <button class="close-modal-btn" @click="closeCardModal">&times;</button>
         <CardPreview :card="selectedCard" class="zoomed-card" />
+        
+        <div class="image-adjuster-panel">
+          <h3>Background Image</h3>
+          
+          <div class="control-group">
+            <label><span>Scale</span> <span>{{ selectedCard.imageScale }}%</span></label>
+            <input type="range" min="10" max="300" v-model.number="selectedCard.imageScale" />
+          </div>
+          
+          <div class="control-group">
+            <label><span>Offset X</span> <span>{{ selectedCard.imageOffsetX }}px</span></label>
+            <input type="range" min="-300" max="300" v-model.number="selectedCard.imageOffsetX" />
+          </div>
+          
+          <div class="control-group">
+            <label><span>Offset Y</span> <span>{{ selectedCard.imageOffsetY }}px</span></label>
+            <input type="range" min="-300" max="300" v-model.number="selectedCard.imageOffsetY" />
+          </div>
+          
+          <div class="json-output">
+            <p>Copy to JSON:</p>
+            <textarea readonly rows="4" @focus="$event.target.select()">
+"imageScale": {{ selectedCard.imageScale }},
+"imageOffsetX": {{ selectedCard.imageOffsetX }},
+"imageOffsetY": {{ selectedCard.imageOffsetY }}</textarea>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -399,5 +429,86 @@ onUnmounted(() => {
     top: -40px;
     right: 0px;
   }
+}
+
+.image-adjuster-panel {
+  position: fixed;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(20, 20, 20, 0.95);
+  border: 1px solid var(--gold-dark);
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  font-family: var(--font-body);
+  z-index: 1002;
+  width: 260px;
+}
+
+.image-adjuster-panel h3 {
+  margin: 0 0 5px 0;
+  font-family: var(--font-heading);
+  color: var(--gold-light);
+  font-size: 1.2rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+}
+
+.image-adjuster-panel .control-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.image-adjuster-panel label {
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  color: #ddd;
+}
+
+.image-adjuster-panel input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold-primary);
+  margin: 0;
+}
+
+.image-adjuster-panel .json-output {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  margin-top: 5px;
+}
+
+.image-adjuster-panel .json-output p {
+  font-size: 0.8rem;
+  margin: 0 0 8px 0;
+  color: #aaa;
+}
+
+.image-adjuster-panel textarea {
+  background: #111;
+  color: #fff;
+  border: 1px solid #333;
+  padding: 8px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  resize: none;
+  width: 100%;
+  height: 60px;
+  line-height: 1.3;
+  box-sizing: border-box;
+}
+
+.image-adjuster-panel textarea:focus {
+  outline: 1px solid var(--gold-primary);
 }
 </style>

@@ -27,8 +27,8 @@ const props = defineProps<{
 
 const formattedAbilities = computed(() => {
   if (!props.card.abilities) return ''
-  let html = props.card.abilities.replace(/\[(.*?)\]/g, '<span class="keyword">[$1]</span>')
-  html = html.replace(/\*\*(.*?)\*\*/g, '<span class="named-ability">$1</span>')
+  let html = props.card.abilities.replace(/\[(.*?)\]\s*(:?)/g, '<span class="keyword">[$1]$2</span>')
+  html = html.replace(/\*\*(.*?)\*\*\s*(:?)/g, '<span class="named-ability">$1$2</span>')
   html = html.replace(/\n/g, '<br/>')
   return html
 })
@@ -235,7 +235,7 @@ const themeStyles = computed(() => {
         <div class="name-top-row">
           <div class="name-text-container">
             <h2 class="title-text">{{ card.name }}</h2>
-            <p class="subtitle-text" v-if="card.subName">{{ card.subName }}</p>
+            <p class="subtitle-text">{{ card.subName || '\u00A0' }}</p>
           </div>
           
           <!-- Vibe/Stamina Icons -->
@@ -416,6 +416,8 @@ const themeStyles = computed(() => {
   height: 36px;
   position: relative;
   z-index: 1;
+  background: black;
+  border-radius: 50%;
 }
 
 .stacked-icon img {
@@ -632,9 +634,9 @@ const themeStyles = computed(() => {
   height: 32px;
   border-radius: 50%;
   box-shadow: 0 2px 4px rgba(0,0,0,0.5);
-  border: 1px solid var(--gold-primary);
   background: #111;
   object-fit: cover;
+  border: none;
 }
 
 /* 4. Meta Data Section */
