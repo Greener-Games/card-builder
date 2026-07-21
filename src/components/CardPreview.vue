@@ -27,9 +27,20 @@ const props = defineProps<{
 
 const formattedAbilities = computed(() => {
   if (!props.card.abilities) return ''
-  let html = props.card.abilities.replace(/\[(.*?)\]\s*(:?)/g, '<span class="keyword">[$1]$2</span>')
+  let html = props.card.abilities
+
+  // Auto-format any capitalized word or short phrase followed by a colon (e.g. "Arrive:", "Last Call:", "Note:")
+  html = html.replace(/\b([A-Z][a-zA-Z]*(?:\s+[A-Z][a-zA-Z]*)*):/g, '<span class="named-ability">$1:</span>')
+
+  // Handle any other explicit formatting tags
+  html = html.replace(/\[(.*?)\]\s*(:?)/g, '<span class="keyword">[$1]$2</span>')
   html = html.replace(/\*\*(.*?)\*\*\s*(:?)/g, '<span class="named-ability">$1$2</span>')
+  
+  // Ensure there's always a space after a highlighted block unless it's punctuation
+  html = html.replace(/<\/span>([a-zA-Z0-9])/g, '</span> $1')
+  
   html = html.replace(/\n/g, '<br/>')
+  
   return html
 })
 
@@ -81,17 +92,6 @@ const ancestryImagePath = computed(() => {
   return `/races/${safeName}.png`
 })
 
-const power1ImagePath = computed(() => {
-  if (!props.card.power1) return ''
-  const safeName = props.card.power1.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')
-  return `/powers/${safeName}.png`
-})
-
-const power2ImagePath = computed(() => {
-  if (!props.card.power2) return ''
-  const safeName = props.card.power2.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')
-  return `/powers/${safeName}.png`
-})
 
 const rarityImagePath = computed(() => {
   if (!props.card.rarity) return ''
@@ -100,7 +100,7 @@ const rarityImagePath = computed(() => {
 })
 
 const keywordsString = computed(() => {
-  const parts = [props.card.ancestry, props.card.class, props.card.faction].filter(p => p && String(p).trim() !== '')
+  const parts = [props.card.ancestry, props.card.class, props.card.faction, props.card.power1, props.card.power2].filter(p => p && String(p).trim() !== '')
   return parts.join(' \u2022 ')
 })
 
@@ -210,18 +210,7 @@ const themeStyles = computed(() => {
           }" />
         </div>
 
-        <!-- Emblems (Yellow Circles Left) -->
-        <div class="icon-stack">
-          <div class="stacked-icon" title="Class" v-if="classImagePath">
-            <img :src="classImagePath" alt="Class" />
-          </div>
-          <div class="stacked-icon" title="Faction" v-if="factionImagePath">
-            <img :src="factionImagePath" alt="Faction" />
-          </div>
-          <div class="stacked-icon" title="Ancestry" v-if="ancestryImagePath">
-            <img :src="ancestryImagePath" alt="Ancestry" />
-          </div>
-        </div>
+
       </div>
 
       <!-- Mana Gem (Blue Top Left) -->
@@ -238,6 +227,7 @@ const themeStyles = computed(() => {
             <p class="subtitle-text">{{ card.subName || '\u00A0' }}</p>
           </div>
           
+
           <!-- Vibe/Stamina Icons -->
           <div class="stats-container">
             <div class="stat-flat vibe-stat" v-if="card.vibe && String(card.vibe) !== '0'">
@@ -265,11 +255,7 @@ const themeStyles = computed(() => {
         <div class="flavor-divider" v-if="card.flavorText"></div>
         <p class="flavor-text" v-if="card.flavorText">{{ card.flavorText }}</p>
 
-        <!-- Power Icons (Bottom Right) -->
-        <div class="powers-container" v-if="card.power1 || card.power2">
-          <img :src="power1ImagePath" v-if="card.power1" class="power-icon" :alt="card.power1" />
-          <img :src="power2ImagePath" v-if="card.power2" class="power-icon" :alt="card.power2" />
-        </div>
+
       </div>
 
       <!-- 4. Meta Data Section (Brown Box) -->
@@ -289,7 +275,7 @@ const themeStyles = computed(() => {
   width: 420px;
   height: 588px; /* Exactly 2.5 : 3.5 aspect ratio (168px per inch) */
   box-sizing: border-box;
-  padding: 10px;
+  padding: 10px 10px 5px 10px;
   border-radius: 12px;
   background: #111;
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.5);
@@ -400,31 +386,7 @@ const themeStyles = computed(() => {
   margin-top: -2px;
 }
 
-/* Left Vertical Icons Stack */
-.icon-stack {
-  position: absolute;
-  left: 16px;
-  top: 62px; /* Below mana */
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  z-index: 20;
-}
 
-.stacked-icon {
-  width: 36px;
-  height: 36px;
-  position: relative;
-  z-index: 1;
-  background: black;
-  border-radius: 50%;
-}
-
-.stacked-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
 
 /* 2. Name Banner Section */
 .name-banner {
@@ -616,33 +578,15 @@ const themeStyles = computed(() => {
   font-size: 0.85rem;
   color: #333;
   text-align: left;
-  padding-right: 85px; /* Leave space for up to 2 power icons */
+  padding-right: 15px;
 }
 
-/* Power Icons */
-.powers-container {
-  position: absolute;
-  bottom: 15px;
-  right: 15px;
-  display: flex;
-  gap: 8px;
-  z-index: 10;
-}
 
-.power-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
-  background: #111;
-  object-fit: cover;
-  border: none;
-}
 
 /* 4. Meta Data Section */
 .meta-data-section {
   background: #0a0a0a;
-  padding: 6px 12px;
+  padding: 5px 12px 0 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;

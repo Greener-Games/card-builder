@@ -10,13 +10,13 @@
     "class": "Sorcerer",
     "faction": "Bride",
     "ancestry": "Halfling",
-    "abilities": "**Arrive**: Draw 2 cards from your deck. Reduce the resource cost of the next Favour played this turn by 1 Drink.",
+    "abilities": "Arrive: Draw 2 cards from your deck. Reduce the resource cost of the next Favour played this turn by 1 Drink.",
     "flavorText": "Every thread of the future spun from a single, joyful word.",
     "vibe": 4,
     "stamina": 4,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Legendary"
   },
   {
     "name": "Tomas",
@@ -29,13 +29,13 @@
     "class": "Fighter",
     "faction": "Groom",
     "ancestry": "Elf",
-    "abilities": "**Ongoing** : While you control a Bride Character on the Stage, this card gains +2 Stamina.",
+    "abilities": "Ongoing: While you control a Bride Character on the Stage, this card gains +2 Stamina.",
     "flavorText": "Bound by elven grace, anchored by love.",
     "vibe": 3,
     "stamina": 5,
     "power1": "Taunt",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Legendary"
   },
   {
     "name": "Moose",
@@ -48,7 +48,7 @@
     "class": "Ranger",
     "faction": "Good Boy",
     "ancestry": "Blink Dog",
-    "abilities": "**Arrive** : Target enemy Character cannot attack on their next turn.",
+    "abilities": "Arrive: Target enemy Character cannot attack on their next turn.",
     "flavorText": "A loyal companion, ready to protect his pack (and steal a few treats off the banquet table).",
     "vibe": 1,
     "stamina": 3,
@@ -92,7 +92,7 @@
     "stamina": 1,
     "power1": "First Dance",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Becka",
@@ -111,7 +111,7 @@
     "stamina": 1,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Millia",
@@ -130,7 +130,7 @@
     "stamina": 2,
     "power1": "VIP",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Georgina",
@@ -143,7 +143,7 @@
     "class": "Cleric",
     "faction": "Bridal Party",
     "ancestry": "Human",
-    "abilities": "**Arrive** : Fully restore the Stamina of 1 allied Character on the Stage.",
+    "abilities": "Arrive: Fully restore the Stamina of 1 allied Character on the Stage.",
     "flavorText": "A beacon of calm and divine grace, standing tall amidst the whirlwind of celebration.",
     "vibe": 2,
     "stamina": 4,
@@ -168,7 +168,7 @@
     "stamina": 2,
     "power1": "First Dance",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Mac'Kee",
@@ -244,7 +244,7 @@
     "stamina": 3,
     "power1": "Toasty",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Thom",
@@ -276,13 +276,13 @@
     "class": "Rogue",
     "faction": "Family",
     "ancestry": "Halfling",
-    "abilities": "**Ongoing** : When this card executes a Direct Toast, draw 1 card.",
+    "abilities": "Ongoing: When this card executes a Direct Toast, draw 1 card.",
     "flavorText": "Darting through the crowd with boundless youthful energy.",
     "vibe": 2,
     "stamina": 2,
     "power1": "VIP",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Anna",
@@ -301,7 +301,7 @@
     "stamina": 4,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Harry",
@@ -314,13 +314,13 @@
     "class": "Wizard",
     "faction": "Family",
     "ancestry": "Gnome",
-    "abilities": "**Arrive** : Look at the top 4 cards of your opponent's deck and arrange them in any order.",
+    "abilities": "Arrive: Look at the top 4 cards of your opponent's deck and arrange them in any order.",
     "flavorText": "Tinkering with the magical timelines to ensure the perfect celebration.",
     "vibe": 3,
     "stamina": 1,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Julie",
@@ -333,13 +333,13 @@
     "class": "Paladin",
     "faction": "Family",
     "ancestry": "Human",
-    "abilities": "**Arrive** : All other allied Family Characters currently on the Stage gain +1 Stamina permanently.",
+    "abilities": "Arrive: All other allied Family Characters currently on the Stage gain +1 Stamina permanently.",
     "flavorText": "A radiant guardian of the bride, shielding her from any wedding-day stress.",
     "vibe": 2,
     "stamina": 4,
     "power1": "Taunt",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Dean",
@@ -352,7 +352,7 @@
     "class": "Cleric",
     "faction": "Family",
     "ancestry": "Human",
-    "abilities": "**Arrive** : Move 1 Character from your Green Room back into your hand.",
+    "abilities": "Arrive: Move 1 Character from your Green Room back into your hand.",
     "flavorText": "A gentle soul providing foundational blessings for the road ahead.",
     "vibe": 1,
     "stamina": 5,
@@ -371,13 +371,13 @@
     "class": "Wizard",
     "faction": "Family",
     "ancestry": "Human",
-    "abilities": "**Arrive** : Exhaust 1 target enemy Character on the Stage. They do not refresh during their owner's next Refresh Phase.",
+    "abilities": "Arrive: Exhaust 1 target enemy Character on the Stage. They do not refresh during their owner's next Refresh Phase.",
     "flavorText": "A watchful and wise matriarch, predicting every need before it arises.",
     "vibe": 3,
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Steve",
@@ -390,13 +390,13 @@
     "class": "Fighter",
     "faction": "Family",
     "ancestry": "Human",
-    "abilities": "**Arrive** : Initiate a bonus Banter Duel immediately with an enemy Character without exhausting this card.",
+    "abilities": "Arrive: Initiate a bonus Banter Duel immediately with an enemy Character without exhausting this card.",
     "flavorText": "A steadfast protector, anchoring the family with quiet strength.",
     "vibe": 3,
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Elena",
@@ -409,13 +409,13 @@
     "class": "Barbarian",
     "faction": "Family",
     "ancestry": "Tiefling",
-    "abilities": "**Arrive** : Deal 1 damage to ALL Characters on the Stage (allied and enemy).",
+    "abilities": "Arrive: Deal 1 damage to ALL Characters on the Stage (allied and enemy).",
     "flavorText": "Fiercely loyal and unapologetically loud, bringing the party to life.",
     "vibe": 3,
     "stamina": 2,
     "power1": "Toasty",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Dan",
@@ -428,13 +428,13 @@
     "class": "Warlock",
     "faction": "Family",
     "ancestry": "Human",
-    "abilities": "**Arrive** : Spend 1 Drink. If you do, search your deck for any Favour card, reveal it, put it into your hand, and shuffle your deck.",
+    "abilities": "Arrive: Spend 1 Drink. If you do, search your deck for any Favour card, reveal it, put it into your hand, and shuffle your deck.",
     "flavorText": "Charismatic and cunning, always knowing a guy with a magical loophole.",
     "vibe": 4,
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Matt",
@@ -447,13 +447,13 @@
     "class": "Paladin",
     "faction": "Family",
     "ancestry": "Half-Orc",
-    "abilities": "**Last Call** : Give all allied Family Characters on the Stage +2 Vibe permanently.",
+    "abilities": "Last Call: Give all allied Family Characters on the Stage +2 Vibe permanently.",
     "flavorText": "A towering shield brother, sworn to defend the family's honor and the open bar.",
     "vibe": 2,
     "stamina": 5,
     "power1": "Taunt",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Garrick",
@@ -472,7 +472,7 @@
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Ben",
@@ -485,13 +485,13 @@
     "class": "Cleric",
     "faction": "In-Laws",
     "ancestry": "Human",
-    "abilities": "**Arrive** : Return 1 spent Moment from your Green Room back into your hand.",
+    "abilities": "Arrive: Return 1 spent Moment from your Green Room back into your hand.",
     "flavorText": "Scavenging the remnants of the celebration to keep the party going.",
     "vibe": 1,
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Alfie",
@@ -504,13 +504,13 @@
     "class": "Bard",
     "faction": "In-Laws",
     "ancestry": "Tabaxi",
-    "abilities": "**Arrive** : Ready 1 exhausted allied Character on the Stage. That card cannot attack again this turn but can use abilities.",
+    "abilities": "Arrive: Ready 1 exhausted allied Character on the Stage. That card cannot attack again this turn but can use abilities.",
     "flavorText": "Pouncing into the action and dragging exhausted allies back to the dance floor.",
     "vibe": 2,
     "stamina": 2,
     "power1": "First Dance",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Josh",
@@ -523,7 +523,7 @@
     "class": "Wizard",
     "faction": "In-Laws",
     "ancestry": "Genasi",
-    "abilities": "**Arrive** : Reveal the top 2 cards of the enemy player's deck. Put 1 on the bottom and 1 back on top.",
+    "abilities": "Arrive: Reveal the top 2 cards of the enemy player's deck. Put 1 on the bottom and 1 back on top.",
     "flavorText": "Reading the winds of fate to manipulate the upcoming events.",
     "vibe": 2,
     "stamina": 2,
@@ -542,7 +542,7 @@
     "class": "Warlock",
     "faction": "In-Laws",
     "ancestry": "Half-Elf",
-    "abilities": "**Arrive** : Choose an enemy Character on the Stage; reduce their Vibe by 2 until the end of the turn.",
+    "abilities": "Arrive: Choose an enemy Character on the Stage; reduce their Vibe by 2 until the end of the turn.",
     "flavorText": "A warm and radiant presence, weaving joyful fey magic to soothe the room.",
     "vibe": 2,
     "stamina": 2,
@@ -561,13 +561,13 @@
     "class": "Rogue",
     "faction": "Friends",
     "ancestry": "Human",
-    "abilities": "**Ongoing** : This card cannot attack.\n **Arrive** : Draw 1 card.",
+    "abilities": "Ongoing: This card cannot attack.\n Arrive: Draw 1 card.",
     "flavorText": "Slipping through the crowd to secure the best hors d'oeuvres completely unnoticed.",
     "vibe": 1,
     "stamina": 3,
     "power1": "VIP",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Alexis",
@@ -580,13 +580,13 @@
     "class": "Sorcerer",
     "faction": "Friends",
     "ancestry": "Elf",
-    "abilities": "**Arrive** : This card enters the Stage exhausted. Arrive Effect: Draw 1 card.",
+    "abilities": "Arrive: This card enters the Stage exhausted. Arrive Effect: Draw 1 card.",
     "flavorText": "Bringing wild, untamed magic to the formal affair.",
     "vibe": 2,
     "stamina": 1,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Steve",
@@ -599,13 +599,13 @@
     "class": "Ranger",
     "faction": "Friends",
     "ancestry": "Goliath",
-    "abilities": "**Ongoing** : This card gains +1 Vibe for every card currently in your hand.",
+    "abilities": "Ongoing: This card gains +1 Vibe for every card currently in your hand.",
     "flavorText": "Bringing massive momentum and tales from the distant peaks.",
     "vibe": 1,
     "stamina": 2,
     "power1": "First Dance",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Gary",
@@ -618,13 +618,13 @@
     "class": "Bard",
     "faction": "Friends",
     "ancestry": "Gnome",
-    "abilities": "**Arrive** : Give all other Friends Characters on the Stage +1 Vibe until end of turn.",
+    "abilities": "Arrive: Give all other Friends Characters on the Stage +1 Vibe until end of turn.",
     "flavorText": "Small in stature, but his celebratory songs echo the loudest.",
     "vibe": 3,
     "stamina": 1,
     "power1": "First Dance",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Rob",
@@ -637,13 +637,13 @@
     "class": "Paladin",
     "faction": "Friends",
     "ancestry": "Dwarf",
-    "abilities": "**Arrive** : If you control another Friends Character, this card gains +1 Vibe permanently.",
+    "abilities": "Arrive: If you control another Friends Character, this card gains +1 Vibe permanently.",
     "flavorText": "Stout and unyielding, a loyal defender of the bride's inner circle.",
     "vibe": 3,
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Alice",
@@ -656,13 +656,13 @@
     "class": "Cleric",
     "faction": "Friends",
     "ancestry": "Aasimar",
-    "abilities": "**Ongoing** : At the end of your turn, heal 1 Stamina to your lowest-Stamina Character on the Stage.",
+    "abilities": "Ongoing: At the end of your turn, heal 1 Stamina to your lowest-Stamina Character on the Stage.",
     "flavorText": "Radiating a calming, celestial warmth that mends the weary.",
     "vibe": 1,
     "stamina": 4,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Adam",
@@ -675,13 +675,13 @@
     "class": "Ranger",
     "faction": "Friends",
     "ancestry": "Wood Elf",
-    "abilities": "**Ongoing** : This Character cannot be targeted or damaged by enemy Direct Toasts.",
+    "abilities": "Ongoing: This Character cannot be targeted or damaged by enemy Direct Toasts.",
     "flavorText": "Navigating the chaotic wilderness of the dance floor with absolute ease.",
     "vibe": 2,
     "stamina": 3,
     "power1": "Taunt",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Alan",
@@ -694,7 +694,7 @@
     "class": "Barbarian",
     "faction": "Friends",
     "ancestry": "Half-Orc",
-    "abilities": "**Ongoing** : Whenever another Friends Character arrives on the Stage, that card gains [First Dance] for that turn.",
+    "abilities": "Ongoing: Whenever another Friends Character arrives on the Stage, that card gains [First Dance] for that turn.",
     "flavorText": "Leading the charge and whipping the crowd into an absolute frenzy.",
     "vibe": 2,
     "stamina": 4,
@@ -713,7 +713,7 @@
     "class": "Fighter",
     "faction": "Friends",
     "ancestry": "Human MMA",
-    "abilities": "**Arrive** : Deal 2 damage to an enemy Character with [Taunt].",
+    "abilities": "Arrive: Deal 2 damage to an enemy Character with [Taunt].",
     "flavorText": "Injecting high-voltage, bare-knuckle intensity directly into the assembly.",
     "vibe": 4,
     "stamina": 1,
@@ -732,13 +732,13 @@
     "class": "Barbarian",
     "faction": "Friends",
     "ancestry": "Human",
-    "abilities": "**Arrive** : Force 1 ready enemy Character on the Stage to exhaust.",
+    "abilities": "Arrive: Force 1 ready enemy Character on the Stage to exhaust.",
     "flavorText": "A roaring force of nature, initiating the mosh pit.",
     "vibe": 4,
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Rodie",
@@ -751,13 +751,13 @@
     "class": "Druid",
     "faction": "Friends",
     "ancestry": "Human",
-    "abilities": "**Arrive** : Choose an allied Character on the Stage; they gain [Taunt] and +1 Stamina.",
+    "abilities": "Arrive: Choose an allied Character on the Stage; they gain [Taunt] and +1 Stamina.",
     "flavorText": "Weaving nature's shield around the celebrating assembly, always ensuring his friends are protected.",
     "vibe": 1,
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Brom",
@@ -770,7 +770,7 @@
     "class": "Monk",
     "faction": "Staff",
     "ancestry": "Goliath",
-    "abilities": "**Arrive** : You may spend 1 Drink. If you do, this card gains +2 Stamina permanently.",
+    "abilities": "Arrive: You may spend 1 Drink. If you do, this card gains +2 Stamina permanently.",
     "flavorText": "An unyielding bastion behind the wooden counter.",
     "vibe": 1,
     "stamina": 3,
@@ -808,13 +808,13 @@
     "class": "Bard",
     "faction": "Staff",
     "ancestry": "Hobgoblin",
-    "abilities": "**Ongoing** : The resource cost of all Moment cards in your hand is reduced by 1 Drink (Minimum: 1 Drink).",
+    "abilities": "Ongoing: The resource cost of all Moment cards in your hand is reduced by 1 Drink (Minimum: 1 Drink).",
     "flavorText": "Strumming strings that warp the fabric of the room.",
     "vibe": 2,
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Crys",
@@ -827,13 +827,13 @@
     "class": "Sorcerer",
     "faction": "Staff",
     "ancestry": "Fairy",
-    "abilities": "**Arrive** : Add a 'Slice of Cake' from your deck or Green Room to your hand. Shuffle.",
+    "abilities": "Arrive: Add a 'Slice of Cake' from your deck or Green Room to your hand. Shuffle.",
     "flavorText": "Infusing sweet enchantments into tiers of pure power.",
     "vibe": 1,
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Maloki",
@@ -846,13 +846,13 @@
     "class": "Warlock",
     "faction": "Staff",
     "ancestry": "Tiefling",
-    "abilities": "**Last Call** : Put 1 random Moment card from your deck into your hand. Shuffle your deck.",
+    "abilities": "Last Call: Put 1 random Moment card from your deck into your hand. Shuffle your deck.",
     "flavorText": "Securing the getaway route through deep, cosmic pacts.",
     "vibe": 2,
     "stamina": 1,
     "power1": "Last Call",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Sonus",
@@ -865,13 +865,13 @@
     "class": "Wizard",
     "faction": "Staff",
     "ancestry": "Tabaxi",
-    "abilities": "**Arrive** : Discard 1 card from your hand. If you do, ready 1 exhausted allied Character on the Stage.",
+    "abilities": "Arrive: Discard 1 card from your hand. If you do, ready 1 exhausted allied Character on the Stage.",
     "flavorText": "Manipulating the sonic frequencies to dictate the rhythm of combat.",
     "vibe": 2,
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Logistica",
@@ -890,7 +890,7 @@
     "stamina": 4,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Common"
   },
   {
     "name": "Ben",
@@ -903,13 +903,13 @@
     "class": "Warlock",
     "faction": "Friends",
     "ancestry": "Tiefling",
-    "abilities": "**Arrive** : Choose an allied Character; they gain the Subtype 1 (Class) 'Warlock' in addition to their current classes.",
+    "abilities": "Arrive: Choose an allied Character; they gain the Subtype 1 (Class) 'Warlock' in addition to their current classes.",
     "flavorText": "Eldritch blasts of pure celebratory energy.",
     "vibe": 2,
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Rare"
   },
   {
     "name": "Cake Cutting",
@@ -928,7 +928,7 @@
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Rare",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -949,7 +949,7 @@
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -970,7 +970,7 @@
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -991,7 +991,7 @@
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1033,7 +1033,7 @@
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1054,7 +1054,7 @@
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Rare",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1075,7 +1075,7 @@
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1096,7 +1096,7 @@
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1117,7 +1117,7 @@
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1138,7 +1138,7 @@
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1180,7 +1180,7 @@
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Rare",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1201,7 +1201,7 @@
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Rare",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1222,7 +1222,7 @@
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Rare",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1237,13 +1237,13 @@
     "class": "Moment",
     "faction": "",
     "ancestry": "",
-    "abilities": "Give all allied Characters on the Stage\n**Last Call**: \"Deal 1 damage to the enemy player's Joy pool\" until end of turn.",
+    "abilities": "Give all allied Characters on the Stage\nLast Call: \"Deal 1 damage to the enemy player's Joy pool\" until end of turn.",
     "flavorText": "Final Turn Burst",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Rare",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1258,7 +1258,7 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +1 Stamina.\n**Ongoing**: The attached Character gains [First Dance].",
+    "abilities": "Grants: +1 Stamina.\nOngoing: The attached Character gains [First Dance].",
     "flavorText": "None. Highly optimized for mid-cost utility.",
     "vibe": "",
     "stamina": "",
@@ -1279,13 +1279,13 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +2 Vibe.",
+    "abilities": "Grants: +2 Vibe.",
     "flavorText": "Restricted to Fighter, Paladin, or Barbarian classes.",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Rare",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1300,7 +1300,7 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +1 Vibe.\n**Arrive**: Gain 1 Joy point immediately upon attachment.",
+    "abilities": "Grants: +1 Vibe.\nArrive: Gain 1 Joy point immediately upon attachment.",
     "flavorText": "None.",
     "vibe": "",
     "stamina": "",
@@ -1321,13 +1321,13 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +2 Vibe, -1 Stamina.",
+    "abilities": "Grants: +2 Vibe, -1 Stamina.",
     "flavorText": "Restricted to Barbarian, Rogue, or Warlock classes.",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1342,13 +1342,13 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +1 Vibe, +2 Stamina.",
+    "abilities": "Grants: +1 Vibe, +2 Stamina.",
     "flavorText": "Restricted to Druid, Wizard, Cleric, or Sorcerer classes.",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1363,13 +1363,13 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +2 Stamina.\n**Ongoing**: The attached Character gains [VIP].",
+    "abilities": "Grants: +2 Stamina.\nOngoing: The attached Character gains [VIP].",
     "flavorText": "Restricted to Bride Subtype 2 or Bridal Party group.",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1384,13 +1384,13 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +1 Vibe, +1 Stamina.\n**Arrive**: Draw 1 card.",
+    "abilities": "Grants: +1 Vibe, +1 Stamina.\nArrive: Draw 1 card.",
     "flavorText": "Restricted to Groom Subtype 2 or Groomsmen group.",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1405,13 +1405,13 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Ongoing**: The attached Character gains [VIP].",
+    "abilities": "Ongoing: The attached Character gains [VIP].",
     "flavorText": "None. Protects low-cost fragile engines from targeted Spells.",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1426,13 +1426,13 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +2 Stamina.",
+    "abilities": "Grants: +2 Stamina.",
     "flavorText": "Restricted to Family group or Staff group.",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Rare",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1447,13 +1447,13 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +2 Vibe, +3 Stamina.",
+    "abilities": "Grants: +2 Vibe, +3 Stamina.",
     "flavorText": "Restricted strictly to characters with the 'Bride' or 'Groom' Subtype 2.",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Rare",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1468,7 +1468,7 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +1 Stamina.\n**Arrive**: Fully heal the attached Character's Stamina.",
+    "abilities": "Grants: +1 Stamina.\nArrive: Fully heal the attached Character's Stamina.",
     "flavorText": "None.",
     "vibe": "",
     "stamina": "",
@@ -1489,13 +1489,13 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +1 Vibe.\n**Ongoing**: Whenever the attached Character executes a Direct Toast, draw 1 card.",
+    "abilities": "Grants: +1 Vibe.\nOngoing: Whenever the attached Character executes a Direct Toast, draw 1 card.",
     "flavorText": "None.",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Rare",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1510,13 +1510,13 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +1 Vibe.\n**Last Call**: Deal 2 damage to all ready enemy Characters.",
+    "abilities": "Grants: +1 Vibe.\nLast Call: Deal 2 damage to all ready enemy Characters.",
     "flavorText": "None.",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1531,13 +1531,13 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +2 Stamina.\n**Ongoing**: The attached Character gains [Taunt].",
+    "abilities": "Grants: +2 Stamina.\nOngoing: The attached Character gains [Taunt].",
     "flavorText": "None.",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Rare",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1552,13 +1552,13 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +1 Stamina.\n**Arrive**: Reduce the deployment cost of the next Character card you play this turn by 1 Drink.",
+    "abilities": "Grants: +1 Stamina.\nArrive: Reduce the deployment cost of the next Character card you play this turn by 1 Drink.",
     "flavorText": "None.",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
@@ -1573,13 +1573,13 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "**Grants:** +1 Vibe, +1 Stamina.\n**Ongoing**: Whenever you cast a Moment card, gain 1 Joy point.",
+    "abilities": "Grants: +1 Vibe, +1 Stamina.\nOngoing: Whenever you cast a Moment card, gain 1 Joy point.",
     "flavorText": "None.",
     "vibe": "",
     "stamina": "",
     "power1": "",
     "power2": "",
-    "rarity": "Epic",
+    "rarity": "Common",
     "copyrightText": "E&T wedding, 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   }
