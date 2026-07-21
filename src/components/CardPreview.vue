@@ -36,17 +36,27 @@ const classImagePath = computed(() => {
   if (!props.card.class) return ''
   if (props.card.class === 'Moment' || props.card.class === 'Favour') return ''
   const safeName = props.card.class.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')
-  return `/classes/${safeName}.png`
+  return `/class_icons/${safeName}.png`
 })
 
 const factionImagePath = computed(() => {
   if (!props.card.faction) return ''
+  
+  if (['Bride', 'Groom', 'Good Boy'].includes(props.card.faction)) {
+    return '/factions/the-couple.png'
+  }
+  
   const safeName = props.card.faction.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')
   return `/factions/${safeName}.png`
 })
 
 const ancestryImagePath = computed(() => {
   if (!props.card.ancestry) return ''
+  
+  if (['Elf', 'Wood Elf', 'High Elf'].includes(props.card.ancestry)) {
+    return '/races/elf.png'
+  }
+  
   const safeName = props.card.ancestry.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')
   return `/races/${safeName}.png`
 })
@@ -147,6 +157,7 @@ const themeStyles = computed(() => {
   const factionMap: Record<string, string> = {
     "Bride": "gold",
     "Groom": "gold",
+    "Good Boy": "gold",
     "Bridal Party": "purple",
     "Groomsmen": "blue",
     "Family": "green",
@@ -351,10 +362,10 @@ const themeStyles = computed(() => {
 .icon-stack {
   position: absolute;
   left: 16px;
-  top: 68px; /* Below mana */
+  top: 62px; /* Below mana */
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 2px;
   z-index: 20;
 }
 
@@ -499,7 +510,7 @@ const themeStyles = computed(() => {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 15px;
+  gap: 8px;
   color: #111; /* Dark text for contrast */
 }
 
@@ -551,7 +562,7 @@ const themeStyles = computed(() => {
 .flavor-divider {
   height: 1px;
   background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.3), transparent);
-  margin: 10px 0;
+  margin: 6px 0;
 }
 
 .flavor-text {

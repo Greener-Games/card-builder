@@ -3,13 +3,14 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import CardPreview from './CardPreview.vue'
 
 const cards = ref<any[]>([])
-const fileInput = ref<HTMLInputElement | null>(null)
 
-const handleFileUpload = (event: Event) => {
-  const target = event.target as HTMLInputElement
-  if (!target.files?.length) return
-  
-  const file = target.files[0]
+const isDragOver = ref(false)
+
+const processFile = (file: File) => {
+  if (file.type !== "application/json" && !file.name.endsWith(".json")) {
+    alert("Please select a valid JSON file.")
+    return
+  }
   const reader = new FileReader()
   reader.onload = (e) => {
     try {
@@ -28,6 +29,19 @@ const handleFileUpload = (event: Event) => {
     }
   }
   reader.readAsText(file)
+}
+
+const handleFileUpload = (event: Event) => {
+  const target = event.target as HTMLInputElement
+  if (!target.files?.length) return
+  processFile(target.files[0])
+  target.value = '' // Allow re-uploading the same file
+}
+
+const handleDrop = (event: DragEvent) => {
+  isDragOver.value = false
+  if (!event.dataTransfer?.files?.length) return
+  processFile(event.dataTransfer.files[0])
 }
 
 // Pan and Zoom logic
@@ -66,9 +80,13 @@ const handleWheel = (e: WheelEvent) => {
   scale.value = newScale
 }
 
+const selectedCard = ref<any>(null)
+const isDragClick = ref(false)
+
 const handleMouseDown = (e: MouseEvent) => {
   if (e.button !== 0 && e.button !== 1 && e.button !== 2) return
   isDragging.value = true
+  isDragClick.value = false
   lastMouseX.value = e.clientX
   lastMouseY.value = e.clientY
 }
@@ -79,6 +97,10 @@ const handleMouseMove = (e: MouseEvent) => {
   const deltaX = e.clientX - lastMouseX.value
   const deltaY = e.clientY - lastMouseY.value
   
+  if (Math.abs(deltaX) > 2 || Math.abs(deltaY) > 2) {
+    isDragClick.value = true
+  }
+  
   translateX.value += deltaX
   translateY.value += deltaY
   
@@ -88,6 +110,16 @@ const handleMouseMove = (e: MouseEvent) => {
 
 const handleMouseUp = () => {
   isDragging.value = false
+}
+
+const openCardModal = (card: any) => {
+  if (!isDragClick.value) {
+    selectedCard.value = card
+  }
+}
+
+const closeCardModal = () => {
+  selectedCard.value = null
 }
 
 onMounted(() => {
@@ -102,11 +134,17 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="grid-container" @wheel="handleWheel" @mousedown="handleMouseDown" :class="{ 'is-dragging': isDragging }">
+  <div class="grid-container" 
+       @wheel="handleWheel" 
+       @mousedown="handleMouseDown" 
+       @dragover.prevent="isDragOver = true"
+       @dragleave.prevent="isDragOver = false"
+       @drop.prevent="handleDrop"
+       :class="{ 'is-dragging': isDragging, 'is-dragover': isDragOver }">
     <div class="toolbar" @mousedown.stop>
       <label class="upload-btn">
         Load JSON
-        <input type="file" accept=".json" class="hidden-input" @change="handleFileUpload" ref="fileInput" />
+        <input type="file" accept=".json" class="hidden-input" @change="handleFileUpload" />
       </label>
       <div class="zoom-controls">
         <button @click="scale = Math.max(scale - 0.1, 0.1)">-</button>
@@ -119,7 +157,7 @@ onUnmounted(() => {
     <div class="canvas-viewport">
       <div class="canvas-content" :style="{ transform: `translate(${translateX}px, ${translateY}px) scale(${scale})` }">
         <div class="cards-grid" v-if="cards.length > 0">
-          <div v-for="(card, idx) in cards" :key="idx" class="card-wrapper-item">
+          <div v-for="(card, idx) in cards" :key="idx" class="card-wrapper-item" @click="openCardModal(card)">
             <CardPreview :card="card" />
           </div>
         </div>
@@ -127,6 +165,14 @@ onUnmounted(() => {
           <p>No cards loaded.</p>
           <p>Upload a JSON file of your deck to see them laid out here!</p>
         </div>
+      </div>
+    </div>
+
+    <!-- Modal overlay for card closer look -->
+    <div class="card-modal-overlay" v-if="selectedCard" @click="closeCardModal">
+      <div class="modal-content" @click.stop>
+        <button class="close-modal-btn" @click="closeCardModal">&times;</button>
+        <CardPreview :card="selectedCard" class="zoomed-card" />
       </div>
     </div>
   </div>
@@ -148,6 +194,11 @@ onUnmounted(() => {
 
 .grid-container.is-dragging {
   cursor: grabbing;
+}
+
+.grid-container.is-dragover {
+  border: 2px dashed var(--gold-primary);
+  background-color: rgba(212, 175, 55, 0.05);
 }
 
 .toolbar {
@@ -267,5 +318,65 @@ onUnmounted(() => {
   font-family: var(--font-body);
   text-align: center;
   pointer-events: none;
+}
+
+/* Modal Styles */
+.card-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+  cursor: default;
+}
+
+.modal-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoomed-card {
+  transform: scale(1.4) !important;
+  transform-origin: center center;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(212, 175, 55, 0.2);
+}
+
+.zoomed-card:hover {
+  transform: scale(1.4) !important; /* Prevents the CardPreview hover effect from overriding scale */
+}
+
+.close-modal-btn {
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 3rem;
+  cursor: pointer;
+  z-index: 1001;
+  transition: color 0.2s;
+}
+
+.close-modal-btn:hover {
+  color: var(--gold-light);
+}
+
+@media (max-width: 900px) {
+  .zoomed-card {
+    transform: scale(1);
+  }
+  .close-modal-btn {
+    top: -40px;
+    right: 0px;
+  }
 }
 </style>
