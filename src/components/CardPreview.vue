@@ -30,7 +30,10 @@ const formattedAbilities = computed(() => {
   let html = props.card.abilities
 
   // Auto-format any capitalized word or short phrase followed by a colon (e.g. "Arrive:", "Last Call:", "Note:")
-  html = html.replace(/\b([A-Z][a-zA-Z]*(?:\s+[A-Z][a-zA-Z]*)*):/g, '<span class="named-ability">$1:</span>')
+  html = html.replace(/(^|\s+)\b([A-Z][a-zA-Z]*(?:\s+[A-Z][a-zA-Z]*){0,1}):/g, (match, space, p1, offset) => {
+    const prefix = offset === 0 ? '' : '<br/>';
+    return prefix + `<span class="named-ability">${p1}:</span>`;
+  })
 
   // Handle any other explicit formatting tags
   html = html.replace(/\[(.*?)\]\s*(:?)/g, '<span class="keyword">[$1]$2</span>')
@@ -204,7 +207,7 @@ const themeStyles = computed(() => {
       <!-- 1. Graphic Section (Orange Box) -->
       <div class="graphic-section">
         <div class="graphic-clip">
-          <img :src="card.mainImage" alt="Main Artwork" class="main-art-img" :style="{
+          <img :src="card.mainImage" alt="Main Artwork" class="main-art-img" draggable="false" :style="{
             transform: `scale(${card.imageScale / 100})`,
             objectPosition: `calc(50% + ${card.imageOffsetX}px) calc(0% + ${card.imageOffsetY}px)`
           }" />
@@ -215,7 +218,7 @@ const themeStyles = computed(() => {
 
       <!-- Mana Gem (Blue Top Left) -->
       <div class="mana-crystal">
-        <img :src="defaultManaImage" alt="Mana" class="mana-img" />
+        <img :src="defaultManaImage" alt="Mana" class="mana-img" draggable="false" />
         <span class="mana-number">{{ card.manaCost }}</span>
       </div>
 
@@ -260,7 +263,7 @@ const themeStyles = computed(() => {
 
       <!-- 4. Meta Data Section (Brown Box) -->
       <div class="meta-data-section">
-        <img :src="rarityImagePath" alt="Rarity" class="rarity-icon" v-if="rarityImagePath" />
+        <img :src="rarityImagePath" alt="Rarity" class="rarity-icon" draggable="false" v-if="rarityImagePath" />
         <span class="copyright-text">{{ defaultCopyright }}</span>
       </div>
 
