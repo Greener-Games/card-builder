@@ -1,10 +1,115 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, reactive, nextTick, onMounted, onUnmounted, computed } from 'vue'
 import CardPreview from './CardPreview.vue'
+import { exportSingleCard } from '../utils/cardExporter'
+import JSZip from 'jszip'
+import { toPng } from 'html-to-image'
 
 const cards = ref<any[]>([])
 
+const deckStats = computed(() => {
+  const stats = {
+    total: cards.value.length,
+    characters: 0,
+    favours: 0,
+    moments: 0,
+    factions: {} as Record<string, number>
+  }
+  
+  cards.value.forEach(card => {
+    if (card.class === 'Favour') {
+      stats.favours++
+    } else if (card.class === 'Moment') {
+      stats.moments++
+    } else {
+      stats.characters++
+      if (card.faction) {
+        stats.factions[card.faction] = (stats.factions[card.faction] || 0) + 1
+      }
+    }
+  })
+  
+  return stats
+})
+const exportScale = ref(2)
+const isExportingBatch = ref(false)
+const exportProgress = reactive({ current: 0, total: 0 })
+const exportStageCard = ref<any>(null)
+const exportStageRef = ref<any>(null)
+const modalCardRef = ref<any>(null)
+
 const isDragOver = ref(false)
+
+const exportSelectedCard = async () => {
+  if (!selectedCard.value) return
+  const el = modalCardRef.value?.cardWrapperRef || modalCardRef.value?.$el
+  if (!el) return
+  try {
+    await exportSingleCard(el, selectedCard.value.name || 'card', exportScale.value)
+  } catch (err) {
+    console.error('Export card failed:', err)
+    alert('Failed to export card PNG.')
+  }
+}
+
+const handleExportAllCards = async () => {
+  if (cards.value.length === 0) {
+    alert('No cards loaded to export!')
+    return
+  }
+
+  isExportingBatch.value = true
+  exportProgress.current = 0
+  exportProgress.total = cards.value.length
+
+  const zip = new JSZip()
+  const total = cards.value.length
+  const padLength = String(total).length
+
+  try {
+    for (let i = 0; i < total; i++) {
+      const card = cards.value[i]
+      exportProgress.current = i + 1
+      exportStageCard.value = card
+
+      await nextTick()
+      await new Promise((r) => setTimeout(r, 80))
+
+      const el = exportStageRef.value?.cardWrapperRef || exportStageRef.value?.$el
+      if (el) {
+        const dataUrl = await toPng(el, {
+          pixelRatio: exportScale.value,
+          cacheBust: false,
+          style: {
+            transform: 'none',
+            transition: 'none'
+          }
+        })
+        const base64Data = dataUrl.replace(/^data:image\/png;base64,/, '')
+        const rawName = card.name || `card_${i + 1}`
+        const safeName = rawName.replace(/[/\\?%*:|"<>]/g, '').trim() || `card_${i + 1}`
+        const indexStr = String(i + 1).padStart(padLength, '0')
+        zip.file(`${indexStr}_${safeName}.png`, base64Data, { base64: true })
+      }
+    }
+
+    const content = await zip.generateAsync({ type: 'blob' })
+    const zipUrl = URL.createObjectURL(content)
+    const link = document.createElement('a')
+    link.href = zipUrl
+    link.download = `tcg_cards_${exportScale.value}x.zip`
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(zipUrl)
+  } catch (err) {
+    console.error('Batch export failed:', err)
+    alert('Failed to batch export cards.')
+  } finally {
+    isExportingBatch.value = false
+    exportStageCard.value = null
+  }
+}
 
 const processFile = (file: File) => {
   if (file.type !== "application/json" && !file.name.endsWith(".json")) {
@@ -144,10 +249,32 @@ const handleKeyDown = (e: KeyboardEvent) => {
   }
 }
 
+const loadFirstData = async () => {
+  try {
+    const res = await fetch('/firstData.json')
+    if (!res.ok) throw new Error('Failed to fetch /firstData.json')
+    const data = await res.json()
+    if (Array.isArray(data)) {
+      cards.value = data
+      scale.value = 1
+      translateX.value = 0
+      translateY.value = 0
+    } else {
+      alert('firstData.json is not an array of card objects.')
+    }
+  } catch (err) {
+    console.error('Failed to load firstData.json:', err)
+    alert('Failed to load firstData.json.')
+  }
+}
+
 onMounted(() => {
   window.addEventListener('mouseup', handleMouseUp)
   window.addEventListener('mousemove', handleMouseMove)
   window.addEventListener('keydown', handleKeyDown)
+  if (cards.value.length === 0) {
+    loadFirstData()
+  }
 })
 
 onUnmounted(() => {
@@ -170,11 +297,48 @@ onUnmounted(() => {
         Load JSON
         <input type="file" accept=".json" class="hidden-input" @change="handleFileUpload" />
       </label>
+      <button class="quick-load-btn" @click="loadFirstData" title="Load sample deck from firstData.json">
+        Quick Load (firstData.json)
+      </button>
       <div class="zoom-controls">
         <button @click="scale = Math.max(scale - 0.1, 0.1)">-</button>
         <span>{{ Math.round(scale * 100) }}%</span>
         <button @click="scale = Math.min(scale + 0.1, 3)">+</button>
         <button @click="scale = 1; translateX = 0; translateY = 0">Reset</button>
+      </div>
+
+      <div class="toolbar-divider" v-if="cards.length > 0"></div>
+
+      <div class="export-controls" v-if="cards.length > 0">
+        <select v-model.number="exportScale" class="export-scale-select" title="Export Resolution">
+          <option :value="1">1x (420×588)</option>
+          <option :value="2">2x (840×1176 - High Res)</option>
+          <option :value="3">3x (1260×1764 - Ultra)</option>
+          <option :value="4">4x (1680×2352 - Print)</option>
+        </select>
+        <button class="export-all-btn" @click="handleExportAllCards" :disabled="isExportingBatch">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export All Cards (ZIP)
+        </button>
+      </div>
+    </div>
+
+    <!-- Deck Stats Panel -->
+    <div class="deck-stats-panel" v-if="cards.length > 0" @mousedown.stop>
+      <div class="stats-header">Deck Stats ({{ deckStats.total }})</div>
+      <div class="stat-row"><span>Characters:</span> <span>{{ deckStats.characters }}</span></div>
+      <div class="stat-row"><span>Favours:</span> <span>{{ deckStats.favours }}</span></div>
+      <div class="stat-row"><span>Moments:</span> <span>{{ deckStats.moments }}</span></div>
+      
+      <div v-if="deckStats.characters > 0" class="stat-breakdown">
+        <div class="breakdown-title">Factions</div>
+        <div v-for="(count, faction) in deckStats.factions" :key="faction" class="stat-subrow">
+          <span>{{ faction || 'None' }}:</span> <span>{{ count }}</span>
+        </div>
       </div>
     </div>
 
@@ -196,10 +360,20 @@ onUnmounted(() => {
     <div class="card-modal-overlay" v-if="selectedCard" @click="closeCardModal">
       <div class="modal-content" @click.stop>
         <button class="close-modal-btn" @click="closeCardModal">&times;</button>
-        <CardPreview :card="selectedCard" class="zoomed-card" />
+        <CardPreview ref="modalCardRef" :card="selectedCard" class="zoomed-card" />
         
         <div class="image-adjuster-panel">
-          <h3>Background Image</h3>
+          <div class="panel-header-row">
+            <h3>Background Image</h3>
+            <button class="modal-export-btn" @click="exportSelectedCard">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Export PNG
+            </button>
+          </div>
           
           <div class="control-group">
             <label><span>Scale</span> <span>{{ selectedCard.imageScale }}%</span></label>
@@ -218,12 +392,29 @@ onUnmounted(() => {
           
           <div class="json-output">
             <p>Copy to JSON:</p>
-            <textarea readonly rows="4" @focus="$event.target.select()">
+            <textarea readonly rows="4" @focus="($event.target as HTMLTextAreaElement)?.select()">
 "imageScale": {{ selectedCard.imageScale }},
 "imageOffsetX": {{ selectedCard.imageOffsetX }},
 "imageOffsetY": {{ selectedCard.imageOffsetY }}</textarea>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Hidden Offscreen Staging Container for Batch Export -->
+    <div class="export-staging-container" v-if="exportStageCard">
+      <CardPreview ref="exportStageRef" :card="exportStageCard" />
+    </div>
+
+    <!-- Batch Export Progress Overlay -->
+    <div class="export-progress-overlay" v-if="isExportingBatch">
+      <div class="progress-card-box">
+        <h3>Exporting Deck to PNG...</h3>
+        <p class="progress-subtitle">Rendering cards at {{ exportScale }}x resolution</p>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" :style="{ width: `${(exportProgress.current / exportProgress.total) * 100}%` }"></div>
+        </div>
+        <p class="progress-counter">{{ exportProgress.current }} / {{ exportProgress.total }} Cards Processed</p>
       </div>
     </div>
   </div>
@@ -290,6 +481,29 @@ onUnmounted(() => {
 }
 
 .upload-btn:active {
+  transform: translateY(1px);
+}
+
+.quick-load-btn {
+  background: #2a2a2a;
+  border: 1px solid var(--gold-dark);
+  color: var(--gold-light);
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-family: var(--font-heading);
+  font-weight: bold;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-load-btn:hover {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: var(--gold-primary);
+  transform: translateY(-1px);
+}
+
+.quick-load-btn:active {
   transform: translateY(1px);
 }
 
@@ -510,5 +724,227 @@ onUnmounted(() => {
 
 .image-adjuster-panel textarea:focus {
   outline: 1px solid var(--gold-primary);
+}
+
+/* Toolbar Divider & Export Controls */
+.toolbar-divider {
+  width: 1px;
+  height: 24px;
+  background-color: #333;
+  margin: 0 4px;
+}
+
+.export-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.export-scale-select {
+  background-color: #222;
+  border: 1px solid var(--gold-dark);
+  color: var(--silver-light);
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+  outline: none;
+}
+
+.export-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+  color: #000;
+  padding: 7px 14px;
+  border-radius: 4px;
+  font-family: var(--font-heading);
+  font-weight: bold;
+  font-size: 0.85rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.15s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.export-all-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.export-all-btn:active {
+  transform: translateY(1px);
+}
+
+.export-all-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.panel-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+  margin-bottom: 5px;
+}
+
+.panel-header-row h3 {
+  margin: 0 !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+.modal-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+  color: #000;
+  font-family: var(--font-heading);
+  font-weight: bold;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.modal-export-btn:hover {
+  filter: brightness(1.15);
+}
+
+/* Offscreen Staging Container */
+.export-staging-container {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -9999;
+}
+
+/* Progress Overlay */
+.export-progress-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.progress-card-box {
+  background: #1e1e1e;
+  border: 1px solid var(--gold-primary);
+  border-radius: 12px;
+  padding: 30px 40px;
+  width: 380px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(212, 175, 55, 0.2);
+}
+
+.progress-card-box h3 {
+  font-family: var(--font-heading);
+  color: var(--gold-light);
+  margin-bottom: 6px;
+  font-size: 1.3rem;
+}
+
+.progress-subtitle {
+  color: #aaa;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 12px;
+  background: #111;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #333;
+  margin-bottom: 12px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  transition: width 0.15s ease;
+  border-radius: 6px;
+}
+
+.progress-counter {
+  font-family: var(--font-heading);
+  color: var(--silver-light);
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* Deck Stats Panel */
+.deck-stats-panel {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.9);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid var(--gold-dark);
+  color: white;
+  width: 220px;
+  font-family: var(--font-body);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.deck-stats-panel .stats-header {
+  font-family: var(--font-heading);
+  color: var(--gold-primary);
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 5px;
+}
+
+.deck-stats-panel .stat-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+}
+
+.deck-stats-panel .stat-breakdown {
+  margin-top: 10px;
+  border-top: 1px dashed #444;
+  padding-top: 10px;
+}
+
+.deck-stats-panel .breakdown-title {
+  color: var(--gold-light);
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.deck-stats-panel .stat-subrow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #ccc;
+  margin-bottom: 3px;
+  padding-left: 10px;
 }
 </style>

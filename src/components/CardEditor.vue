@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+
 defineProps<{
   card: {
     name: string
@@ -23,11 +25,39 @@ defineProps<{
     manaImage: string
   }
 }>()
+
+const emit = defineEmits<{
+  (e: 'export', scale: number): void
+}>()
+
+const exportScale = ref(2)
+
+const handleExport = () => {
+  emit('export', exportScale.value)
+}
 </script>
 
 <template>
   <div class="card-editor">
-    <h2>Edit Card</h2>
+    <div class="header-row">
+      <h2>Edit Card</h2>
+      <div class="export-box">
+        <select v-model.number="exportScale" class="scale-select" title="Export Resolution Multiplier">
+          <option :value="1">1x (420×588)</option>
+          <option :value="2">2x (840×1176 - High Res)</option>
+          <option :value="3">3x (1260×1764 - Ultra)</option>
+          <option :value="4">4x (1680×2352 - Print)</option>
+        </select>
+        <button class="export-btn" @click="handleExport">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export PNG
+        </button>
+      </div>
+    </div>
     
     <div class="form-row">
       <div class="form-group">
@@ -178,10 +208,61 @@ defineProps<{
   gap: 1.5rem;
 }
 
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #333;
+}
+
+.export-box {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.scale-select {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+  background-color: #222;
+  border: 1px solid var(--gold-dark);
+  color: var(--silver-light);
+  border-radius: 4px;
+}
+
+.export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+  color: #000;
+  font-family: var(--font-heading);
+  font-weight: bold;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.9rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.15s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.export-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.export-btn:active {
+  transform: translateY(1px);
+}
+
 h2 {
   font-family: var(--font-heading);
   color: var(--gold-primary);
-  margin-bottom: 0.5rem;
+  margin: 0;
 }
 
 .form-group {

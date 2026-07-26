@@ -3,8 +3,11 @@ import { reactive, ref } from 'vue'
 import CardEditor from './components/CardEditor.vue'
 import CardPreview from './components/CardPreview.vue'
 import CardGrid from './components/CardGrid.vue'
+import { exportSingleCard } from './utils/cardExporter'
 
 const currentView = ref('editor')
+const cardPreviewRef = ref<any>(null)
+const isExporting = ref(false)
 
 // Global state for the card
 const cardData = reactive({
@@ -31,6 +34,23 @@ const cardData = reactive({
   attackImage: '/shield_icon_1784116032721.png',
   healthImage: '/heart_icon_1784116040538.png',
 })
+
+const handleSingleExport = async (scale: number = 2) => {
+  const el = cardPreviewRef.value?.cardWrapperRef || cardPreviewRef.value?.$el
+  if (!el) {
+    alert('Card preview element not found!')
+    return
+  }
+  try {
+    isExporting.value = true
+    await exportSingleCard(el, cardData.name, scale)
+  } catch (err) {
+    console.error('Failed to export card PNG:', err)
+    alert('Failed to export card PNG.')
+  } finally {
+    isExporting.value = false
+  }
+}
 </script>
 
 <template>
@@ -44,10 +64,10 @@ const cardData = reactive({
     </header>
     <main class="builder-layout" v-if="currentView === 'editor'">
       <section class="editor-pane">
-        <CardEditor :card="cardData" />
+        <CardEditor :card="cardData" @export="handleSingleExport" />
       </section>
       <section class="preview-pane">
-        <CardPreview :card="cardData" />
+        <CardPreview ref="cardPreviewRef" :card="cardData" />
       </section>
     </main>
     <main class="grid-layout" v-else>

@@ -29,8 +29,8 @@ const formattedAbilities = computed(() => {
   if (!props.card.abilities) return ''
   let html = props.card.abilities
 
-  // Auto-format any capitalized word or short phrase followed by a colon (e.g. "Arrive:", "Last Call:", "Note:")
-  html = html.replace(/(^|\s+)\b([A-Z][a-zA-Z]*(?:\s+[A-Z][a-zA-Z]*){0,1}):/g, (match, space, p1, offset) => {
+  // Auto-format any capitalized word or short phrase followed by a colon (e.g. "Arrive:", "Last Call:", "[Last Call]:")
+  html = html.replace(/(^|\s+)\[?([A-Z][a-zA-Z]*(?:\s+[A-Z][a-zA-Z]*){0,1})\]?:/g, (_match, _space, p1, offset) => {
     const prefix = offset === 0 ? '' : '<br/>';
     return prefix + `<span class="named-ability">${p1}:</span>`;
   })
@@ -43,6 +43,8 @@ const formattedAbilities = computed(() => {
   html = html.replace(/<\/span>([a-zA-Z0-9])/g, '</span> $1')
   
   html = html.replace(/\n/g, '<br/>')
+  // Collapse any duplicate <br/> or extra whitespace around break tags
+  html = html.replace(/(?:<br\s*\/?>\s*)+/gi, '<br/>')
   
   return html
 })
@@ -65,36 +67,6 @@ watch(() => props.card, () => {
 onMounted(() => {
   setTimeout(checkOverflow, 300)
 })
-
-const classImagePath = computed(() => {
-  if (!props.card.class) return ''
-  if (props.card.class === 'Moment' || props.card.class === 'Favour') return ''
-  const safeName = props.card.class.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')
-  return `/class_icons/${safeName}.png`
-})
-
-const factionImagePath = computed(() => {
-  if (!props.card.faction) return ''
-  
-  if (['Bride', 'Groom', 'Good Boy'].includes(props.card.faction)) {
-    return '/factions/the-couple.png'
-  }
-  
-  const safeName = props.card.faction.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')
-  return `/factions/${safeName}.png`
-})
-
-const ancestryImagePath = computed(() => {
-  if (!props.card.ancestry) return ''
-  
-  if (['Elf', 'Wood Elf', 'High Elf'].includes(props.card.ancestry)) {
-    return '/races/elf.png'
-  }
-  
-  const safeName = props.card.ancestry.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')
-  return `/races/${safeName}.png`
-})
-
 
 const rarityImagePath = computed(() => {
   if (!props.card.rarity) return ''
@@ -198,10 +170,17 @@ const themeStyles = computed(() => {
 
   return themes[themeKey as keyof typeof themes] || themes.purple
 })
+
+const cardWrapperRef = ref<HTMLElement | null>(null)
+
+defineExpose({
+  cardWrapperRef,
+  cardRef: cardWrapperRef
+})
 </script>
 
 <template>
-  <div class="card-wrapper" :style="themeStyles" :class="{ 'overflow-warning': isOverflowing }">
+  <div class="card-wrapper" ref="cardWrapperRef" :style="themeStyles" :class="{ 'overflow-warning': isOverflowing }">
     <div class="card-frame">
 
       <!-- 1. Graphic Section (Orange Box) -->
