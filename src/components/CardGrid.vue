@@ -31,6 +31,30 @@ const deckStats = computed(() => {
   
   return stats
 })
+
+const getCardGroupKey = (card: any) => {
+  if (card.class === 'Moment') return 'Moments'
+  if (card.class === 'Favour') return 'Favours'
+  return card.faction ? `${card.faction}` : 'Other'
+}
+
+const displayCards = computed(() => {
+  if (!cards.value.length) return []
+  
+  const groupOrder: string[] = []
+  const groupMap: Record<string, any[]> = {}
+
+  cards.value.forEach(card => {
+    const key = getCardGroupKey(card)
+    if (!groupMap[key]) {
+      groupMap[key] = []
+      groupOrder.push(key)
+    }
+    groupMap[key].push(card)
+  })
+
+  return groupOrder.flatMap(key => groupMap[key])
+})
 const exportScale = ref(2)
 const isExportingBatch = ref(false)
 const exportProgress = reactive({ current: 0, total: 0 })
@@ -53,22 +77,22 @@ const exportSelectedCard = async () => {
 }
 
 const handleExportAllCards = async () => {
-  if (cards.value.length === 0) {
+  if (displayCards.value.length === 0) {
     alert('No cards loaded to export!')
     return
   }
 
   isExportingBatch.value = true
   exportProgress.current = 0
-  exportProgress.total = cards.value.length
+  exportProgress.total = displayCards.value.length
 
   const zip = new JSZip()
-  const total = cards.value.length
+  const total = displayCards.value.length
   const padLength = String(total).length
 
   try {
     for (let i = 0; i < total; i++) {
-      const card = cards.value[i]
+      const card = displayCards.value[i]
       exportProgress.current = i + 1
       exportStageCard.value = card
 
@@ -233,16 +257,16 @@ const closeCardModal = () => {
 const handleKeyDown = (e: KeyboardEvent) => {
   if (!selectedCard.value) return;
 
-  const currentIndex = cards.value.indexOf(selectedCard.value);
+  const currentIndex = displayCards.value.indexOf(selectedCard.value);
   if (currentIndex === -1) return;
 
   if (e.key === 'ArrowRight') {
-    if (currentIndex < cards.value.length - 1) {
-      selectedCard.value = cards.value[currentIndex + 1];
+    if (currentIndex < displayCards.value.length - 1) {
+      selectedCard.value = displayCards.value[currentIndex + 1];
     }
   } else if (e.key === 'ArrowLeft') {
     if (currentIndex > 0) {
-      selectedCard.value = cards.value[currentIndex - 1];
+      selectedCard.value = displayCards.value[currentIndex - 1];
     }
   } else if (e.key === 'Escape') {
     closeCardModal();
@@ -345,7 +369,7 @@ onUnmounted(() => {
     <div class="canvas-viewport">
       <div class="canvas-content" :style="{ transform: `translate(${translateX}px, ${translateY}px) scale(${scale})` }">
         <div class="cards-grid" v-if="cards.length > 0">
-          <div v-for="(card, idx) in cards" :key="idx" class="card-wrapper-item" @click="openCardModal(card)">
+          <div v-for="(card, idx) in displayCards" :key="card.name || idx" class="card-wrapper-item" @click="openCardModal(card)">
             <CardPreview :card="card" />
           </div>
         </div>
