@@ -17,7 +17,6 @@ Moments represent immediate actions that cost Drinks, resolve instantly from the
 | [#Sparkler Send-off] | 3 | Deal 3 damage to an enemy Character. If you control a Character with the 'Bride' or 'Groom' Subtype 2, deal 5 damage instead. | High-Damage Finisher |
 | [#Champagne Fountain] | 2 | Give all allied Characters on the Stage +1 Vibe until the end of the turn. | Board-Wide Buff |
 | [#Speeches Drag On] | 2 | Both players must choose 1 Character they control on the Stage and exhaust them. They cannot refresh on their next turn. | Symmetric Exhaustion |
-| [#Group Photo Chaos] | 3 | Choose 3 enemy Characters on the Stage. They cannot attack on their next turn. | Targeting Disruption |
 | [#Tie Around Head] | 2 | Choose 1 allied Character. They gain [Toasty] and +2 Vibe, but lose 1 Stamina at the end of this turn. | Risky Offense |
 | [#Cocktail Hour] | 1 | Return 1 Character with a deployment cost of 2 Drinks or less from your Green Room to your hand. | Graveyard Retrieval |
 | [#Wedding Crashers] | 4 | Choose 1 non-Bride, non-Groom enemy Character on the Stage and take control of them permanently. | Absolute Board Swing |
@@ -28,7 +27,6 @@ Favours are items that cost Drinks to attach to a valid Character card on the St
 
 | [#Anchor Name] | Cost | Stat/Keyword Modifiers | Class/Group Restrictions & Unique Effects |
 | ------ | ------ | ------ | ------ |
-| [#Dancing Shoes] | 1 | **Grants:**  +1 Stamina | [Ongoing]: The attached Character gains [First Dance]. |
 | [#Glow Stick Sword] | 1 | **Grants:**  +2 Vibe | Restricted to Fighter, Paladin, or Barbarian classes. |
 | [#Champagne Flute] | 1 | **Grants:**  +1 Vibe | [Arrive]: Gain 1 Joy point immediately upon attachment. |
 | [#Pocket Flask] | 1 | **Grants:**  +2 Vibe, -1 Stamina | Restricted to Barbarian, Rogue, or Warlock classes. |

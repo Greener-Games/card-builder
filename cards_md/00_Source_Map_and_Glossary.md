@@ -31,10 +31,11 @@ The following core terms represent programmatic rules engines. Prioritize these 
 
 ## Complete Sub-Skill Keyword Engine
 
-The game utilizes exactly five core sub-skill keywords:
+The game utilizes exactly six core sub-skill keywords:
 
 1. **[First Dance] (Rush / Haste)**: A Character with [First Dance] is unaffected by deployment fatigue. It can exhaust to initiate a Banter Duel or perform a Direct Toast on the exact turn it is deployed to the Stage.
 2. **[VIP] (Elusive / Target Protection)**: A Character with [VIP] cannot be targeted by enemy Moments (Spells) or enemy Arrive effects as long as its controller controls at least one other Character on the Stage.
 3. **[Taunt] (Forced Protection)**: If an opponent declares a Banter Duel, all enemy Characters possessing [Taunt] must be targeted and attacked at least once during that turn cycle before any non-[Taunt] Character can be targeted. [Taunt] Characters prevent Direct Toasts simply by being present on the Stage.
 4. **[Toasty] (Overwhelm / Trample)**: When a Character with [Toasty] attacks and defeats a defending Character in a Banter Duel, any excess Vibe damage that exceeds the defender's current Stamina is dealt directly to the owning player's Joy score.
 5. **[Last Call] (Death Trigger / Last Breath)**: An effect that triggers immediately when the Character's Stamina is reduced to 0, right before the card enters the Green Room (Discard Pile).
+6. **[Encore] (On-Hit Trigger)**: An effect that triggers immediately after this Character deals damage to an enemy Character during a Banter Duel. The effect described after the [Encore] keyword resolves once per instance of damage dealt.
