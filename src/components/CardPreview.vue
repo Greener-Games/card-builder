@@ -79,6 +79,10 @@ const keywordsString = computed(() => {
   return parts.join(' \u2022 ')
 })
 
+const hasSubName = computed(() => {
+  return !!(props.card.subName && props.card.subName.trim() !== '')
+})
+
 const defaultCopyright = computed(() => {
   return props.card.copyrightText || 'E&T wedding, 2026'
 })
@@ -202,9 +206,9 @@ defineExpose({
       <div class="name-banner">
         <div class="name-banner-bg"></div>
         <div class="name-top-row">
-          <div class="name-text-container">
+          <div class="name-text-container" :class="{ 'no-subname': !hasSubName }">
             <h2 class="title-text">{{ card.name }}</h2>
-            <p class="subtitle-text">{{ card.subName || '\u00A0' }}</p>
+            <p class="subtitle-text" v-if="hasSubName">{{ card.subName }}</p>
           </div>
           
 
@@ -384,7 +388,13 @@ defineExpose({
 .name-text-container {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   flex: 1;
+  min-height: 44px;
+}
+
+.name-text-container.no-subname {
+  justify-content: center;
 }
 
 .title-text {
