@@ -798,7 +798,7 @@ onUnmounted(() => {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
   font-family: var(--font-body);
   z-index: 1002;
-  width: 360px;
+  width: 450px;
 }
 
 .image-adjuster-panel h3 {

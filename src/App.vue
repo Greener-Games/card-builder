@@ -30,7 +30,6 @@ const cardData = reactive({
   rarity: 'Legendary',
   theme: 'dark',
   copyrightText: '© 2024 Your Company',
-  manaImage: '/mana_crystal_silver_1784118155349.png',
 })
 
 const handleSingleExport = async (scale: number | string = 'bleed') => {
