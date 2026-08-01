@@ -11,7 +11,7 @@ Moments represent immediate actions that cost Drinks, resolve instantly from the
 | [#Bouquet Toss] | 2 | Move 1 target enemy Character from the Stage back into their owner's hand. Any attached Favour items are sent to the Green Room. | Flowers arc through the air. Someone's plans just shattered. |
 | [#First Look] | 1 | Reveal the entire hand of the target player. Draw 1 card from your deck. | Their eyes meet across the hall, and all secrets are laid bare. |
 | [#Lost Ring Panic] | 2 | Exhaust up to 2 target enemy Characters on the Stage. They do not refresh during their controller's next turn. | It was right here a second ago. Nobody move. |
-| [#Shot Trolley] | 3 | Each player counts the number of Characters they control on the Stage and immediately gains that many Joy points. | The trolley rolls in. Discipline rolls out. |
+| [#Shot Trolley] | 2 | Each player counts the number of Characters they control on the Stage and immediately gains that many Joy points. | The trolley rolls in. Discipline rolls out. |
 | [#Open Bar Rush] | 1 | Destroy 1 Favour card attached to a Character. Its controller gains 1 Drink in their active pool this turn. | Free drinks were a mistake. A glorious, beautiful mistake. |
 | [#Late Night Buffet] | 2 | Heal up to 3 damaged Characters on your Stage for 2 Stamina each. | Second wind served on a silver platter. |
 | [#Sparkler Send-off] | 3 | Deal 3 damage to an enemy Character. If you control a Character with the 'Bride' or 'Groom' Subtype 2, deal 5 damage instead. | A thousand sparks for a love that will outlast them all. |
