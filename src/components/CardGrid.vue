@@ -2,7 +2,7 @@
 import { ref, reactive, nextTick, onMounted, onUnmounted, computed } from 'vue'
 import CardPreview from './CardPreview.vue'
 import GradingLabel from './GradingLabel.vue'
-import { exportSingleCard } from '../utils/cardExporter'
+import { exportSingleCard, getCardDataUrl } from '../utils/cardExporter'
 import JSZip from 'jszip'
 import { toPng } from 'html-to-image'
 
@@ -56,7 +56,7 @@ const displayCards = computed(() => {
 
   return groupOrder.flatMap(key => groupMap[key])
 })
-const exportScale = ref(2)
+const exportScale = ref<number | string>('bleed')
 const isExportingBatch = ref(false)
 const exportProgress = reactive({ current: 0, total: 0 })
 const exportStageCard = ref<any>(null)
@@ -136,14 +136,7 @@ const handleExportAllCards = async () => {
 
       const el = exportStageRef.value?.cardWrapperRef || exportStageRef.value?.$el
       if (el) {
-        const dataUrl = await toPng(el, {
-          pixelRatio: exportScale.value,
-          cacheBust: false,
-          style: {
-            transform: 'none',
-            transition: 'none'
-          }
-        })
+        const dataUrl = await getCardDataUrl(el, exportScale.value)
         const base64Data = dataUrl.replace(/^data:image\/png;base64,/, '')
         const rawName = card.name || `card_${i + 1}`
         const safeName = rawName.replace(/[/\\?%*:|"<>]/g, '').trim() || `card_${i + 1}`
@@ -369,11 +362,13 @@ onUnmounted(() => {
       <div class="toolbar-divider" v-if="cards.length > 0"></div>
 
       <div class="export-controls" v-if="cards.length > 0">
-        <select v-model.number="exportScale" class="export-scale-select" title="Export Resolution">
-          <option :value="1">1x (420×588)</option>
-          <option :value="2">2x (840×1176 - High Res)</option>
-          <option :value="3">3x (1260×1764 - Ultra)</option>
-          <option :value="4">4x (1680×2352 - Print)</option>
+        <select v-model="exportScale" class="export-scale-select" title="Export Resolution">
+          <option :value="1">1x (420x586 - Screen)</option>
+          <option :value="2">2x (840x1172 - High Res)</option>
+          <option value="bleed">Print Bleed 1x (816x1110)</option>
+          <option value="bleed_2">Print Bleed 2x (1632x2220)</option>
+          <option value="bleed_3">Print Bleed 3x (2448x3330)</option>
+          <option value="bleed_4">Print Bleed 4x (3264x4440)</option>
         </select>
         <button class="export-all-btn" @click="handleExportAllCards" :disabled="isExportingBatch">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -427,14 +422,24 @@ onUnmounted(() => {
           </button>
           <div class="panel-header-row">
             <h3>Background Image</h3>
-            <button class="modal-export-btn" @click="exportSelectedCard">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              Export PNG
-            </button>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <select v-model="exportScale" class="export-scale-select" style="padding: 4px 8px; border-radius: 4px; background: #222; color: white; border: 1px solid #555; font-size: 12px; height: 32px;">
+                <option :value="1">1x (Screen)</option>
+                <option :value="2">2x (High Res)</option>
+                <option value="bleed">Bleed 1x</option>
+                <option value="bleed_2">Bleed 2x</option>
+                <option value="bleed_3">Bleed 3x</option>
+                <option value="bleed_4">Bleed 4x</option>
+              </select>
+              <button class="modal-export-btn" @click="exportSelectedCard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Export PNG
+              </button>
+            </div>
           </div>
           
           <div class="control-group">
@@ -689,7 +694,7 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.85);
+  background: red;
   display: flex;
   align-items: center;
   justify-content: center;

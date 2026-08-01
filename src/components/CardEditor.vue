@@ -27,10 +27,10 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'export', scale: number): void
+  (e: 'export', scale: number | string): void
 }>()
 
-const exportScale = ref(2)
+const exportScale = ref<number | string>('bleed')
 
 const handleExport = () => {
   emit('export', exportScale.value)
@@ -42,11 +42,13 @@ const handleExport = () => {
     <div class="header-row">
       <h2>Edit Card</h2>
       <div class="export-box">
-        <select v-model.number="exportScale" class="scale-select" title="Export Resolution Multiplier">
-          <option :value="1">1x (420×588)</option>
-          <option :value="2">2x (840×1176 - High Res)</option>
-          <option :value="3">3x (1260×1764 - Ultra)</option>
-          <option :value="4">4x (1680×2352 - Print)</option>
+        <select v-model="exportScale" class="scale-select" title="Export Resolution Multiplier">
+          <option :value="1">1x (420×586 - Screen)</option>
+          <option :value="2">2x (840×1172 - High Res)</option>
+          <option value="bleed">Print Bleed 1x (816x1110)</option>
+          <option value="bleed_2">Print Bleed 2x (1632x2220)</option>
+          <option value="bleed_3">Print Bleed 3x (2448x3330)</option>
+          <option value="bleed_4">Print Bleed 4x (3264x4440)</option>
         </select>
         <button class="export-btn" @click="handleExport">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

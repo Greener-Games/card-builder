@@ -258,9 +258,9 @@ defineExpose({
 .card-wrapper {
   position: relative;
   width: 420px;
-  height: 588px; /* Exactly 2.5 : 3.5 aspect ratio (168px per inch) */
+  height: 586px; /* Exactly matches 744x1038 aspect ratio for perfect exports */
   box-sizing: border-box;
-  padding: 10px 10px 5px 10px;
+  padding: 16px 17px;
   border-radius: 12px;
   background: #111;
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.5);
@@ -587,7 +587,7 @@ defineExpose({
 
 .abilities-text {
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 0.90rem;
   line-height: 1.4;
   color: #111;
 }
@@ -622,7 +622,7 @@ defineExpose({
 .flavor-text {
   font-family: var(--font-body);
   font-style: italic;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   color: #333;
   text-align: left;
   padding-right: 15px;

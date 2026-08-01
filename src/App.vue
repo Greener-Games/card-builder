@@ -35,7 +35,7 @@ const cardData = reactive({
   healthImage: '/heart_icon_1784116040538.png',
 })
 
-const handleSingleExport = async (scale: number = 2) => {
+const handleSingleExport = async (scale: number | string = 'bleed') => {
   const el = cardPreviewRef.value?.cardWrapperRef || cardPreviewRef.value?.$el
   if (!el) {
     alert('Card preview element not found!')

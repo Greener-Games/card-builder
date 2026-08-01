@@ -11,6 +11,7 @@
   "dependencies": {
     "html-to-image": "^1.11.13",
     "jszip": "^3.10.1",
+    "png-dpi-reader-writer": "^0.2.4",
     "vue": "^3.5.39"
   },
   "devDependencies": {
