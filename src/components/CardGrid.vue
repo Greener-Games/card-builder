@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive, nextTick, onMounted, onUnmounted, computed } from 'vue'
 import CardPreview from './CardPreview.vue'
+import GradingLabel from './GradingLabel.vue'
 import { exportSingleCard } from '../utils/cardExporter'
 import JSZip from 'jszip'
 import { toPng } from 'html-to-image'
@@ -63,6 +64,40 @@ const exportStageRef = ref<any>(null)
 const modalCardRef = ref<any>(null)
 
 const isDragOver = ref(false)
+
+const showLabelModal = ref(false)
+const labelGrade = ref('10')
+const gradingLabelRef = ref<any>(null)
+
+const openLabelModal = () => {
+  showLabelModal.value = true
+}
+const closeLabelModal = () => {
+  showLabelModal.value = false
+}
+
+const exportGradingLabel = async () => {
+  const el = gradingLabelRef.value?.$el || gradingLabelRef.value
+  if (!el) return
+  try {
+    const dataUrl = await toPng(el, {
+      pixelRatio: 4,
+      cacheBust: true,
+      style: { transform: 'none', transition: 'none' }
+    })
+    const link = document.createElement('a')
+    link.href = dataUrl
+    const safeName = selectedCard.value?.name?.replace(/[/\\?%*:|"<>]/g, '').trim() || 'card'
+    link.download = `${safeName}_label.png`
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  } catch (err) {
+    console.error('Failed to export label PNG:', err)
+    alert('Failed to export label PNG.')
+  }
+}
+
 
 const exportSelectedCard = async () => {
   if (!selectedCard.value) return
@@ -387,6 +422,9 @@ onUnmounted(() => {
         <CardPreview ref="modalCardRef" :card="selectedCard" class="zoomed-card" />
         
         <div class="image-adjuster-panel">
+          <button class="modal-export-btn" @click="openLabelModal" style="margin-bottom: 15px; width: 100%; justify-content: center; background: #b48608; color: black; font-weight: bold; padding: 10px;">
+            Create Grading Label
+          </button>
           <div class="panel-header-row">
             <h3>Background Image</h3>
             <button class="modal-export-btn" @click="exportSelectedCard">
@@ -420,6 +458,41 @@ onUnmounted(() => {
 "imageScale": {{ selectedCard.imageScale }},
 "imageOffsetX": {{ selectedCard.imageOffsetX }},
 "imageOffsetY": {{ selectedCard.imageOffsetY }}</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grading Label Modal Overlay -->
+    <div class="card-modal-overlay" v-if="showLabelModal" @click="closeLabelModal" style="z-index: 1100;">
+      <div class="modal-content label-modal-content" @click.stop>
+        <button class="close-modal-btn" @click="closeLabelModal">&times;</button>
+        
+        <GradingLabel ref="gradingLabelRef" :card="selectedCard" :grade="labelGrade" />
+        
+        <div class="image-adjuster-panel">
+          <div class="panel-header-row">
+            <h3>Grading Label</h3>
+            <button class="modal-export-btn" @click="exportGradingLabel">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Export PNG
+            </button>
+          </div>
+          
+          <div class="control-group">
+            <label><span>Select Grade</span></label>
+            <select v-model="labelGrade" style="background:#222;color:white;border:1px solid #555;padding:5px;border-radius:4px;margin-top:5px;width:100%;">
+              <option value="10">10 (GEM MINT)</option>
+              <option value="9.5">9.5 (MINT+)</option>
+              <option value="9">9 (MINT)</option>
+              <option value="8.5">8.5 (NM-MT+)</option>
+              <option value="8">8 (NM-MT)</option>
+              <option value="7">7 (NM)</option>
+            </select>
           </div>
         </div>
       </div>
