@@ -203,6 +203,7 @@ defineExpose({
 
       <!-- 2. Name Banner (Purple Box) -->
       <div class="name-banner">
+        <div class="name-banner-bg"></div>
         <div class="name-top-row">
           <div class="name-text-container">
             <h2 class="title-text">{{ card.name }}</h2>
@@ -230,6 +231,7 @@ defineExpose({
 
       <!-- 3. Text Box Section (Purple Box) -->
       <div class="text-box-section" ref="textBoxRef">
+        <div class="text-box-bg"></div>
         <div class="abilities-content">
           <p class="abilities-text" v-html="formattedAbilities"></p>
         </div>
@@ -383,16 +385,14 @@ defineExpose({
   background: linear-gradient(to bottom, var(--name-bg-top) 0%, var(--name-bg-mid) 25%, var(--name-bg-bot) 100%);
 }
 
-.name-banner::before {
-  content: "";
+.name-banner-bg {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
   background-image: url('/name_backdrop.jpg');
   background-size: cover;
   background-position: center;
-  mix-blend-mode: multiply;
-  opacity: 0.3; /* Subtle texture */
-  z-index: -1;
+  opacity: 0.15; /* Subtle texture, no mix-blend-mode for export compatibility */
+  z-index: 1; /* Below text but above gradient */
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 100%);
@@ -403,6 +403,21 @@ defineExpose({
   align-items: center;
   justify-content: space-between;
   padding: 4px 12px 4px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.keywords-bar {
+  background: var(--keyword-bg);
+  padding: 6px 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 5;
 }
 
 .name-text-container {
@@ -505,21 +520,40 @@ defineExpose({
   overflow: hidden;
 }
 
-.text-box-section::before {
-  content: "";
+.text-box-bg {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
   background-image: url('/interesting-waves-concrete-wall-surface.jpg');
   background-size: cover;
   background-position: center;
-  mix-blend-mode: multiply;
-  opacity: 0.3; /* Subtle texture */
-  z-index: -1;
+  opacity: 0.15; /* Subtle texture, no mix-blend-mode for export compatibility */
+  z-index: 1; /* Below text */
   pointer-events: none;
 }
 
 .abilities-content {
   flex: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.flavor-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.3), transparent);
+  margin: 6px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.flavor-text {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: #333;
+  text-align: left;
+  padding-right: 15px;
+  position: relative;
+  z-index: 2;
 }
 
 .abilities-text {
