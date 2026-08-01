@@ -79,10 +79,6 @@ const keywordsString = computed(() => {
   return parts.join(' \u2022 ')
 })
 
-const defaultManaImage = computed(() => {
-  return props.card.manaImage || '/mana_crystal_silver_1784118155349.png'
-})
-
 const defaultCopyright = computed(() => {
   return props.card.copyrightText || 'E&T wedding, 2026'
 })
@@ -197,8 +193,9 @@ defineExpose({
 
       <!-- Mana Gem (Blue Top Left) -->
       <div class="mana-crystal">
-        <img :src="defaultManaImage" alt="Mana" class="mana-img" draggable="false" />
-        <span class="mana-number">{{ card.manaCost }}</span>
+        <div class="stat-orb mana-orb">
+          <span class="stat-number">{{ card.manaCost }}</span>
+        </div>
       </div>
 
       <!-- 2. Name Banner (Purple Box) -->
@@ -213,10 +210,10 @@ defineExpose({
 
           <!-- Vibe/Stamina Icons -->
           <div class="stats-container">
-            <div class="stat-flat vibe-stat" v-if="card.vibe && String(card.vibe) !== '0'">
+            <div class="stat-orb vibe-orb" v-if="card.vibe && String(card.vibe) !== '0'">
               <span class="stat-number">{{ card.vibe }}</span>
             </div>
-            <div class="stat-flat stamina-stat" v-if="card.stamina && String(card.stamina) !== '0'">
+            <div class="stat-orb stamina-orb" v-if="card.stamina && String(card.stamina) !== '0'">
               <span class="stat-number">{{ card.stamina }}</span>
             </div>
           </div>
@@ -327,49 +324,13 @@ defineExpose({
   /* object-position is now handled via inline style for panning */
 }
 
-/* Mana Crystal */
+/* Mana Crystal Container Position */
 .mana-crystal {
   position: absolute;
   top: 10px;
   left: 10px;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   z-index: 30;
   filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.8));
-}
-
-.mana-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  border-radius: 50%;
-}
-
-.mana-bg {
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at 30% 30%, #87cefa, #1e90ff, #003366);
-  border: 2px solid var(--gold-primary);
-  border-radius: 50%;
-  position: absolute;
-}
-
-.mana-number {
-  font-family: 'Arial', sans-serif;
-  font-size: 1.6rem;
-  font-weight: 900;
-  color: white;
-  -webkit-text-stroke: 1px #000;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-  z-index: 2;
-  margin-top: -2px;
 }
 
 
@@ -468,41 +429,99 @@ defineExpose({
   letter-spacing: 0.5px;
 }
 
-/* Flat Stats in Banner */
+/* -------------------------------------------------------------
+   Clean 3D Glass Orbs (Vibrant & Perfectly Round)
+------------------------------------------------------------- */
 .stats-container {
   display: flex;
   gap: 6px;
 }
 
-.stat-flat {
+/* Outer Frame (Thinner Silver Chrome Ring + Super Thin Black Outline) */
+.stat-orb {
+  position: relative;
   width: 44px;
   height: 44px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
+  padding: 2px;
+  background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 35%, #94a3b8 70%, #cbd5e1 100%);
+  border: 1px solid rgba(0, 0, 0, 0.85);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  user-select: none;
+  overflow: hidden;
+}
+
+.mana-crystal .stat-orb {
+  width: 48px;
+  height: 48px;
+}
+
+/* Inner Glass Ball Volume */
+.stat-orb::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  border-radius: 50%;
+  z-index: 1;
+  box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.65);
+}
+
+/* Orb Typography */
+.stat-orb .stat-number {
   position: relative;
-}
-
-.vibe-stat {
-  background-image: url('/vibe.png');
-  background-size: cover;
-  background-position: center;
-}
-
-.stamina-stat {
-  background-image: url('/stamina.png');
-  background-size: cover;
-  background-position: center;
-}
-
-.stat-number {
+  z-index: 10;
   font-family: 'Arial', sans-serif;
-  font-size: 1.4rem;
+  font-size: 1.45rem;
   font-weight: 900;
-  color: white;
-  -webkit-text-stroke: 1px #000;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-  margin-top: -2px;
+  color: #ffffff;
+  -webkit-text-stroke: 1.2px #000000;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), 0 0 2px #000000;
+  margin-top: -1px;
+  line-height: 1;
+}
+
+.mana-crystal .stat-number {
+  font-size: 1.65rem;
+}
+
+/* -------------------------------------------------------------
+   1. BLUE MANA ORB (Top Left)
+------------------------------------------------------------- */
+.mana-orb {
+  background: linear-gradient(135deg, #f0f9ff 0%, #cbd5e1 35%, #64748b 70%, #cbd5e1 100%);
+}
+
+.mana-orb::before {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #60a5fa 25%, #2563eb 60%, #1d4ed8 85%, #1e40af 100%);
+}
+
+/* -------------------------------------------------------------
+   2. GOLD VIBE ORB (Bottom Right)
+------------------------------------------------------------- */
+.vibe-orb {
+  background: linear-gradient(135deg, #fffde7 0%, #cbd5e1 35%, #64748b 70%, #cbd5e1 100%);
+}
+
+.vibe-orb::before {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fff176 25%, #fbc02d 60%, #f57f17 85%, #d97706 100%);
+}
+
+/* -------------------------------------------------------------
+   3. GREEN STAMINA ORB (Bottom Right)
+------------------------------------------------------------- */
+.stamina-orb {
+  background: linear-gradient(135deg, #f0fdf4 0%, #cbd5e1 35%, #64748b 70%, #cbd5e1 100%);
+}
+
+.stamina-orb::before {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #81c784 25%, #388e3c 60%, #2e7d32 85%, #1b5e20 100%);
 }
 
 /* 3. Text Box Section */
