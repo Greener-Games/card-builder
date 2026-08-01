@@ -7,6 +7,9 @@ import JSZip from 'jszip'
 import { toPng } from 'html-to-image'
 
 const cards = ref<any[]>([])
+const gridColumns = ref(0)
+const activeStatTab = ref('factions')
+
 
 const deckStats = computed(() => {
   const stats = {
@@ -14,7 +17,9 @@ const deckStats = computed(() => {
     characters: 0,
     favours: 0,
     moments: 0,
-    factions: {} as Record<string, number>
+    factions: {} as Record<string, number>,
+    ancestries: {} as Record<string, number>,
+    classes: {} as Record<string, number>
   }
   
   cards.value.forEach(card => {
@@ -26,6 +31,12 @@ const deckStats = computed(() => {
       stats.characters++
       if (card.faction) {
         stats.factions[card.faction] = (stats.factions[card.faction] || 0) + 1
+      }
+      if (card.ancestry) {
+        stats.ancestries[card.ancestry] = (stats.ancestries[card.ancestry] || 0) + 1
+      }
+      if (card.class) {
+        stats.classes[card.class] = (stats.classes[card.class] || 0) + 1
       }
     }
   })
@@ -361,6 +372,11 @@ onUnmounted(() => {
 
       <div class="toolbar-divider" v-if="cards.length > 0"></div>
 
+      <select v-if="cards.length > 0" v-model="gridColumns" class="export-scale-select" title="Grid Layout">
+        <option :value="0">Auto Columns</option>
+        <option v-for="n in 20" :key="n" :value="n">{{ n }} Across</option>
+      </select>
+
       <div class="export-controls" v-if="cards.length > 0">
         <select v-model="exportScale" class="export-scale-select" title="Export Resolution">
           <option :value="1">1x (420x586 - Screen)</option>
@@ -388,17 +404,36 @@ onUnmounted(() => {
       <div class="stat-row"><span>Favours:</span> <span>{{ deckStats.favours }}</span></div>
       <div class="stat-row"><span>Moments:</span> <span>{{ deckStats.moments }}</span></div>
       
-      <div v-if="deckStats.characters > 0" class="stat-breakdown">
-        <div class="breakdown-title">Factions</div>
-        <div v-for="(count, faction) in deckStats.factions" :key="faction" class="stat-subrow">
-          <span>{{ faction || 'None' }}:</span> <span>{{ count }}</span>
+      <div class="stats-tabs" v-if="deckStats.characters > 0">
+        <button :class="{ active: activeStatTab === 'factions' }" @click="activeStatTab = 'factions'">Factions</button>
+        <button :class="{ active: activeStatTab === 'ancestries' }" @click="activeStatTab = 'ancestries'">Ancestries</button>
+        <button :class="{ active: activeStatTab === 'classes' }" @click="activeStatTab = 'classes'">Classes</button>
+      </div>
+
+      <div class="stat-breakdown-container">
+        <div v-if="activeStatTab === 'factions' && deckStats.characters > 0" class="stat-breakdown">
+          <div v-for="(count, faction) in deckStats.factions" :key="faction" class="stat-subrow">
+            <span>{{ faction || 'None' }}:</span> <span>{{ count }}</span>
+          </div>
+        </div>
+
+        <div v-if="activeStatTab === 'ancestries' && deckStats.characters > 0" class="stat-breakdown">
+          <div v-for="(count, ancestry) in deckStats.ancestries" :key="ancestry" class="stat-subrow">
+            <span>{{ ancestry || 'None' }}:</span> <span>{{ count }}</span>
+          </div>
+        </div>
+
+        <div v-if="activeStatTab === 'classes' && deckStats.characters > 0" class="stat-breakdown">
+          <div v-for="(count, cls) in deckStats.classes" :key="cls" class="stat-subrow">
+            <span>{{ cls || 'None' }}:</span> <span>{{ count }}</span>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="canvas-viewport">
       <div class="canvas-content" :style="{ transform: `translate(${translateX}px, ${translateY}px) scale(${scale})` }">
-        <div class="cards-grid" v-if="cards.length > 0">
+        <div class="cards-grid" v-if="cards.length > 0" :style="gridColumns > 0 ? { display: 'grid', gridTemplateColumns: `repeat(${gridColumns}, 420px)`, maxWidth: 'none' } : {}">
           <div v-for="(card, idx) in displayCards" :key="card.name || idx" class="card-wrapper-item" @click="openCardModal(card)">
             <CardPreview :card="card" />
           </div>
@@ -763,7 +798,7 @@ onUnmounted(() => {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
   font-family: var(--font-body);
   z-index: 1002;
-  width: 260px;
+  width: 360px;
 }
 
 .image-adjuster-panel h3 {
@@ -1003,11 +1038,13 @@ onUnmounted(() => {
   border-radius: 8px;
   border: 1px solid var(--gold-dark);
   color: white;
-  width: 220px;
+  width: 280px;
   font-family: var(--font-body);
   box-shadow: 0 4px 12px rgba(0,0,0,0.5);
   max-height: calc(100vh - 40px);
-  overflow-y: auto;
+  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .deck-stats-panel .stats-header {
@@ -1027,18 +1064,52 @@ onUnmounted(() => {
   font-size: 0.9rem;
 }
 
+.stats-tabs {
+  display: flex;
+  gap: 5px;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid #444;
+  padding-bottom: 10px;
+}
+
+.stats-tabs button {
+  flex: 1;
+  background: transparent;
+  border: 1px solid #444;
+  color: #aaa;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  padding: 6px 4px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.stats-tabs button:hover {
+  color: #fff;
+  border-color: #666;
+}
+
+.stats-tabs button.active {
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--gold-light);
+  border-color: var(--gold-primary);
+}
+
+.stat-breakdown-container {
+  overflow-y: auto;
+  padding-right: 5px;
+  flex-grow: 1;
+}
+
 .deck-stats-panel .stat-breakdown {
   margin-top: 10px;
-  border-top: 1px dashed #444;
-  padding-top: 10px;
+  padding-top: 5px;
 }
 
 .deck-stats-panel .breakdown-title {
-  color: var(--gold-light);
-  font-size: 0.85rem;
-  margin-bottom: 5px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  display: none;
 }
 
 .deck-stats-panel .stat-subrow {

@@ -18,21 +18,16 @@ const cardData = reactive({
   imageScale: 100,
   imageOffsetX: 0,
   imageOffsetY: 0,
-  theme: 'purple',
   class: 'Cleric',
   faction: 'Bridal Party',
   ancestry: 'Elf',
-  abilities: 'Arrive: Fully restore the Stamina of 1 allied character on the Stage. If the targeted unit belongs to the Bride or Bridal Party, that unit also gains the protective coverage until the end of turn.',
-  flavorText: '"A beacon of calm amidst the whirlwind."',
+  abilities: '...',
+  flavorText: '...',
   vibe: 2,
   stamina: 4,
   power1: '',
   power2: '',
   rarity: 'Legendary',
-  copyrightText: 'E&T wedding, 2026',
-  manaImage: '/mana_crystal_silver_1784118155349.png',
-  attackImage: '/shield_icon_1784116032721.png',
-  healthImage: '/heart_icon_1784116040538.png',
 })
 
 const handleSingleExport = async (scale: number | string = 'bleed') => {

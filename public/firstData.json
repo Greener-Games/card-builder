@@ -111,7 +111,7 @@
     "stamina": 1,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Rare"
   },
   {
     "name": "Laurena",
@@ -130,7 +130,7 @@
     "stamina": 1,
     "power1": "First Dance",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Rare"
   },
   {
     "name": "Millia",
@@ -187,7 +187,7 @@
     "stamina": 3,
     "power1": "Toasty",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Rare"
   },
   {
     "name": "Nathariel",
@@ -674,7 +674,7 @@
     "imageOffsetY": 0,
     "class": "Fighter",
     "faction": "Friends",
-    "ancestry": "Human MMA",
+    "ancestry": "Human",
     "abilities": "[Arrive]: Deal 2 damage to an enemy Character with [Taunt].",
     "flavorText": "Injecting high-voltage, bare-knuckle intensity directly into the assembly.",
     "vibe": 4,
@@ -929,7 +929,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Rare",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -950,7 +950,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -971,7 +971,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -992,7 +992,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1013,7 +1013,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Epic",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1034,7 +1034,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1055,7 +1055,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Rare",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1076,7 +1076,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1097,7 +1097,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1118,7 +1118,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1139,7 +1139,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1179,7 +1179,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Rare",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1200,7 +1200,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Rare",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1221,7 +1221,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Rare",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1242,7 +1242,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Rare",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1282,7 +1282,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Rare",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1303,7 +1303,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Epic",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1324,7 +1324,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1345,7 +1345,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1366,7 +1366,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1387,7 +1387,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1408,7 +1408,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1429,7 +1429,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Rare",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1450,7 +1450,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Rare",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1471,7 +1471,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Epic",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1492,7 +1492,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Rare",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1513,7 +1513,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1534,7 +1534,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Rare",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1555,7 +1555,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {
@@ -1576,7 +1576,7 @@
     "power1": "",
     "power2": "",
     "rarity": "Common",
-    "copyrightText": "E&T wedding, 2026",
+    "copyrightText": "E&T 2026",
     "manaImage": "/mana_crystal_silver_1784118155349.png"
   },
   {

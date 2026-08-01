@@ -84,7 +84,7 @@ const hasSubName = computed(() => {
 })
 
 const defaultCopyright = computed(() => {
-  return props.card.copyrightText || 'E&T wedding, 2026'
+  return props.card.copyrightText || 'E&T 2026'
 })
 
 const themeStyles = computed(() => {
@@ -648,7 +648,7 @@ defineExpose({
 
 .rarity-text, .copyright-text {
   font-family: var(--font-body);
-  font-size: 0.65rem;
+  font-size: 0.5rem;
   color: #777;
   text-transform: uppercase;
   letter-spacing: 0.5px;
