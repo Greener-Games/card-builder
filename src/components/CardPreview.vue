@@ -367,7 +367,7 @@ defineExpose({
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 12px 4px 20px;
+  padding: 4px 12px 4px 12px;
   position: relative;
   z-index: 2;
 }
@@ -539,7 +539,7 @@ defineExpose({
   position: relative;
   z-index: 20;
   background-color: #e8ca7d; /* Golden yellow */
-  padding: 15px 20px;
+  padding: 15px 12px;
   flex: 1; /* Takes up remaining space */
   display: flex;
   flex-direction: column;

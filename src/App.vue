@@ -27,7 +27,9 @@ const cardData = reactive({
   stamina: 0,
   power1: '',
   power2: '',
-  rarity: 'Common',
+  rarity: 'Legendary',
+  theme: 'dark',
+  copyrightText: '© 2024 Your Company',
 })
 
 const handleSingleExport = async (scale: number | string = 'bleed') => {
