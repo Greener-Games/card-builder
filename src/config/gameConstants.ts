@@ -14,13 +14,16 @@ export const ANCESTRIES = [
 ]
 
 export const POWERS = [
-  { value: '', label: 'None' },
   { value: 'First Dance', label: 'First Dance' },
   { value: 'VIP', label: 'VIP' },
   { value: 'Taunt', label: 'Taunt' },
   { value: 'Toasty', label: 'Toasty' },
   { value: 'Last Call', label: 'Last Call' },
   { value: 'Encore', label: 'Encore' }
+]
+
+export const RARITIES = [
+  'Common', 'Rare', 'Epic', 'Legendary'
 ]
 
 export const FACTION_MAP: Record<string, string> = {

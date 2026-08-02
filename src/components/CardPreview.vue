@@ -18,8 +18,7 @@ const props = defineProps<{
     flavorText: string
     vibe: number
     stamina: number
-    power1: string
-    power2: string
+    powers: string[]
     rarity: string
     copyrightText: string
   }
@@ -75,7 +74,8 @@ const rarityImagePath = computed(() => {
 })
 
 const keywordsString = computed(() => {
-  const parts = [props.card.ancestry, props.card.class, props.card.faction, props.card.power1, props.card.power2].filter(p => p && String(p).trim() !== '')
+  const powers = Array.isArray(props.card.powers) ? props.card.powers : []
+  const parts = [props.card.ancestry, props.card.class, props.card.faction, ...powers].filter(p => p && String(p).trim() !== '')
   return parts.join(' \u2022 ')
 })
 

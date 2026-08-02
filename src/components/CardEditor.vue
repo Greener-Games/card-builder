@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { CLASSES, FACTIONS, ANCESTRIES, POWERS } from '../config/gameConstants'
+import { CLASSES, FACTIONS, ANCESTRIES, POWERS, RARITIES } from '../config/gameConstants'
 
 defineProps<{
   card: {
@@ -19,8 +19,7 @@ defineProps<{
     flavorText: string
     vibe: number
     stamina: number
-    power1: string
-    power2: string
+    powers: string[]
     rarity: string
     copyrightText: string
     disabled?: boolean
@@ -125,14 +124,8 @@ const handleExport = () => {
 
     <div class="form-row">
       <div class="form-group">
-        <label for="power1">Power 1</label>
-        <select id="power1" v-model="card.power1">
-          <option v-for="power in POWERS" :key="power.value" :value="power.value">{{ power.label }}</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="power2">Power 2</label>
-        <select id="power2" v-model="card.power2">
+        <label for="powers">Powers</label>
+        <select id="powers" v-model="card.powers" multiple size="4">
           <option v-for="power in POWERS" :key="power.value" :value="power.value">{{ power.label }}</option>
         </select>
       </div>
@@ -162,7 +155,9 @@ const handleExport = () => {
     <div class="form-row">
       <div class="form-group">
         <label for="rarity">Rarity</label>
-        <input id="rarity" v-model="card.rarity" type="text" />
+        <select id="rarity" v-model="card.rarity">
+          <option v-for="rarity in RARITIES" :key="rarity" :value="rarity">{{ rarity }}</option>
+        </select>
       </div>
       <div class="form-group">
         <label for="copyrightText">Copyright</label>
