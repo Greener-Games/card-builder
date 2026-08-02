@@ -17,7 +17,7 @@ Moments represent immediate actions that cost Drinks, resolve instantly from the
 | [#Sparkler Send-off] | 3 | Deal 3 damage to an enemy Character. If you control a Character with the 'Bride' or 'Groom' Subtype 2, deal 5 damage instead. | A thousand sparks for a love that will outlast them all.     | No |
 | [#Champagne Fountain] | 2 | Give all allied Characters on the Stage +1 Vibe until the end of the turn. | Golden bubbles rise. So does every spirit in the room.       | No |
 | [#Speeches Drag On] | 2 | Both players must choose 1 Character they control on the Stage and exhaust them. They cannot refresh on their next turn. | And in conclusion... there is no conclusion.                 | Yes |
-| [#Tie Around Head] | 2 | Choose 1 allied Character. They gain [Toasty] and +2 Vibe, but lose 1 Stamina at the end of this turn. | Dignity left three drinks ago. What remains is unstoppable.  | No |
+| [#The Party Starts Now] | 2 | Choose 1 allied Character. They gain [Toasty] and +2 Vibe, but lose 1 Stamina at the end of this turn. | Dignity left three drinks ago. What remains is unstoppable.  | No |
 | [#Cocktail Hour] | 1 | Return 1 Character with a deployment cost of 2 Drinks or less from your Green Room to your hand. | The quiet lull between storms, where old friends return.     | No |
 | [#Wedding Crashers] | 4 | Choose 1 non-Bride, non-Groom enemy Character on the Stage and take control of them permanently. | No invitation? No problem.                                   |
 | [#Last Dance Circle] | 3 | Give all allied Characters on the Stage [Last Call]: "Deal 1 damage to the enemy player's Joy pool" until end of turn. | The final song begins. Everyone knows what it means.         | Yes |
@@ -27,7 +27,7 @@ Favours are items that cost Drinks to attach to a valid Character card on the St
 
 | [#Anchor Name] | Cost | Stat/Keyword Modifiers | Unique Effects | Flavor Text | Disabled |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| [#Glow Stick Sword] | 1 | +2 Vibe | | Neon fury in the palm of your hand. | No |
+| [#Neon Blade] | 1 | +2 Vibe | | Neon fury in the palm of your hand. | No |
 | [#Champagne Flute] | 1 | +1 Vibe | [Arrive]: Gain 1 Joy point immediately upon attachment. | Raise it high. The moment belongs to you. | No |
 | [#Pocket Flask] | 1 | +2 Vibe, -1 Stamina | | One sip for courage. Two for recklessness. | Yes |
 | [#Cufflinks of Power] | 2 | +1 Vibe, +2 Stamina | | Subtle power, clasped at the wrist. | No |
