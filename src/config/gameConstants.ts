@@ -17,9 +17,7 @@ export const POWERS = [
   { value: 'First Dance', label: 'First Dance' },
   { value: 'VIP', label: 'VIP' },
   { value: 'Taunt', label: 'Taunt' },
-  { value: 'Toasty', label: 'Toasty' },
-  { value: 'Last Call', label: 'Last Call' },
-  { value: 'Encore', label: 'Encore' }
+  { value: 'Toasty', label: 'Toasty' }
 ]
 
 export const RARITIES = [

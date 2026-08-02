@@ -358,6 +358,8 @@ defineExpose({
   padding: 4px 12px 4px 12px;
   position: relative;
   z-index: 2;
+  height: 52px;
+  box-sizing: border-box;
 }
 
 .keywords-bar {
@@ -576,7 +578,7 @@ defineExpose({
 .abilities-text {
   font-family: var(--font-body);
   font-size: 0.90rem;
-  line-height: 1.4;
+  line-height: 1.5;
   color: #111;
 }
 
@@ -596,6 +598,8 @@ defineExpose({
   font-size: 0.75rem;
   letter-spacing: 0.5px;
   margin-right: 4px;
+  margin-top: 4px;
+  margin-bottom: 2px;
   display: inline-block;
   vertical-align: baseline;
   box-shadow: 0 1px 2px rgba(0,0,0,0.3);
