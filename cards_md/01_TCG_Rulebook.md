@@ -2,9 +2,9 @@
 
 ## 1. Deck Architecture and Setup
 
-* **Deck Size**: Every deck must consist of exactly 20 cards.
+* **Deck Size**: Every deck must consist of exactly 12 cards.
 * **Duplicate Restrictions**: A deck may contain a maximum of 2 copies of any unique card, identified by its canonical name.
-* **Opening Hand**: Each player begins the game by drawing exactly 4 cards from their shuffled deck.
+* **Opening Hand**: Each player begins the game by drawing exactly 3 cards from their shuffled deck.
 * **Hand Size Limit**: Base Maximum Hand Size is 5 cards.
 * **Mulligan Rule**: Once per game, before Turn 1 begins, a player may place up to 2 cards from their opening hand on the bottom of their deck, draw an equivalent number of cards, and reshuffle their deck.
 * **Starting Condition**: Both players begin with 0 Joy points and 0 current/maximum Drinks. A random method (e.g., coin flip or high die roll) determines the starting player.
@@ -23,7 +23,7 @@ Each player's turn is executed across four mandatory phases. The active player m
 
 ### Phase B: Draw Phase
 1. The active player draws exactly 1 card from the top of their deck into their hand.
-2. **Stage Fright Penalty (Deck Exhaustion)**: If a player must draw a card but their deck contains 0 cards, they do not draw. Instead, they trigger "Stage Fright," immediately losing 2 Joy points. If their Joy points drop below 0 due to this, their score is clamped at 0, but they forfeit the game if they cannot score Joy on that turn.
+2. **Stage Fright Penalty (Deck Exhaustion)**: If a player must draw a card but their deck contains 0 cards, they do not draw. No penalty is applied.
 
 ### Phase C: Action Phase
 The active player may perform any of the following actions in any order, provided they possess the required resources:
@@ -64,19 +64,19 @@ Combat in this system is synchronous, lethal, and targeted.
 
 ---
 
-## 5. Hypergeometric Mathematical Validation (20-Card Deck Optimization)
+## 5. Hypergeometric Mathematical Validation (12-Card Deck Optimization)
 
-To guarantee that games reliably finish within the 5–10 minute envelope, the deck size is set to 20 cards. Using the Hypergeometric Distribution formula, we calculate the probability $P(X \ge 1)$ of drawing at least one copy of a mission-critical card in the 4-card opening hand:
+To guarantee that games reliably finish within the 5–10 minute envelope, the deck size is set to 12 cards. Using the Hypergeometric Distribution formula, we calculate the probability $P(X \ge 1)$ of drawing at least one copy of a mission-critical card in the 3-card opening hand:
 
 $$P(X \ge 1) = 1 - \frac{\binom{N-K}{n}}{\binom{N}{n}}$$
 
 Where:
 * $N = 20$ (Total cards in the deck)
 * $n = 4$ (Cards drawn in the opening hand)
-* $K = 6$ (Target card density inside the 20-card deck; representing 3 unique low-cost cards printed at 2 copies each)
+* $K = 6$ (Target card density inside the 12-card deck; representing 3 unique low-cost cards printed at 2 copies each)
 
 Calculation:
-$$P(0) = \frac{\binom{20-6}{4}}{\binom{20}{4}} = \frac{\binom{14}{4}}{\binom{20}{4}} = \frac{1001}{4845} \approx 0.2066$$
-$$P(X \ge 1) = 1 - 0.2066 = 0.7934 \implies 79.34\%$$
+$$P(0) = \frac{\binom{12-6}{3}}{\binom{12}{3}} = \frac{\binom{6}{3}}{\binom{12}{3}} = \frac{20}{220} \approx 0.0909$$
+$$P(X \ge 1) = 1 - 0.0909 = 0.9091 \implies 90.91\%$$
 
 * **Design Conclusion**: A target density of $K=6$ ensures a 79.34% successful setup flow on Turn 1, accelerating resource expenditure and guaranteeing matches hit the target 5-10 minute play length.

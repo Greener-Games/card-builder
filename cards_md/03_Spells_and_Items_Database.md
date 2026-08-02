@@ -7,7 +7,7 @@ Moments represent immediate actions that cost Drinks, resolve instantly from the
 | [#Anchor Name] | Cost | Mechanical Target & Card Effects | Flavor Text | Disabled |
 | ------ | ------ | ------ | ------ | ------ |
 | [#Cake Cutting] | 3 | Choose 1 allied Character on the Stage. Double their current Vibe and Stamina metrics until the end of the turn. | The first slice falls, and the room holds its breath.        | No |
-| [#Best Man's Toast] | 2 | Draw 2 cards from your deck. If you control at least 2 Groomsmen Characters, draw 3 cards instead. | He raises the glass. The hall falls silent. Then, chaos.     | No |
+| [#Best Man's Toast] | 2 | Rearrange the top 3 cards of your deck. If you control a Groomsmen, draw 1 card. | He raises the glass. The hall falls silent. Then, chaos.     | No |
 | [#Bouquet Toss] | 2 | Move 1 target enemy Character from the Stage back into their owner's hand. Any attached Favour items are sent to the Green Room. | Flowers arc through the air. Someone's plans just shattered. | No |
 | [#First Look] | 1 | Reveal the entire hand of the target player. Draw 1 card from your deck. | Their eyes meet across the hall, and all secrets are laid bare. | Yes |
 | [#Lost Ring Panic] | 2 | Exhaust up to 2 target enemy Characters on the Stage. They do not refresh during their controller's next turn. | It was right here a second ago. Nobody move.                 | Yes |
