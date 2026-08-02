@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch, nextTick, onMounted } from 'vue'
+import { FACTION_MAP } from '../config/gameConstants'
 
 const props = defineProps<{
   card: {
@@ -17,11 +18,9 @@ const props = defineProps<{
     flavorText: string
     vibe: number
     stamina: number
-    power1: string
-    power2: string
+    powers: string[]
     rarity: string
     copyrightText: string
-    manaImage: string
   }
 }>()
 
@@ -75,7 +74,8 @@ const rarityImagePath = computed(() => {
 })
 
 const keywordsString = computed(() => {
-  const parts = [props.card.ancestry, props.card.class, props.card.faction, props.card.power1, props.card.power2].filter(p => p && String(p).trim() !== '')
+  const powers = Array.isArray(props.card.powers) ? props.card.powers : []
+  const parts = [props.card.ancestry, props.card.class, props.card.faction, ...powers].filter(p => p && String(p).trim() !== '')
   return parts.join(' \u2022 ')
 })
 
@@ -149,19 +149,7 @@ const themeStyles = computed(() => {
     }
   }
 
-  const factionMap: Record<string, string> = {
-    "Bride": "gold",
-    "Groom": "gold",
-    "Good Boy": "gold",
-    "Bridal Party": "purple",
-    "Groomsmen": "blue",
-    "Family": "green",
-    "In-Laws": "red",
-    "Staff": "slate",
-    "Friends": "orange"
-  }
-
-  let themeKey = factionMap[props.card.faction]
+  let themeKey = FACTION_MAP[props.card.faction]
   if (!themeKey) {
     if (props.card.class === "Moment") themeKey = "teal"
     else if (props.card.class === "Favour") themeKey = "bronze"

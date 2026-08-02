@@ -25,11 +25,11 @@ const cardData = reactive({
   flavorText: 'Flavor text goes here...',
   vibe: 0,
   stamina: 0,
-  power1: '',
-  power2: '',
+  powers: [],
   rarity: 'Legendary',
   theme: 'dark',
   copyrightText: '© 2024 Your Company',
+  disabled: false
 })
 
 const handleSingleExport = async (scale: number | string = 'bleed') => {

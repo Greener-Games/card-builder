@@ -14,9 +14,9 @@
     "flavorText": "Every thread of the future spun from a single, joyful word.",
     "vibe": 4,
     "stamina": 4,
-    "power1": "",
-    "power2": "",
-    "rarity": "Legendary"
+    "rarity": "Legendary",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Tomas",
@@ -33,9 +33,11 @@
     "flavorText": "His blade guards one vow above all, the one he made at the altar.",
     "vibe": 3,
     "stamina": 5,
-    "power1": "Taunt",
-    "power2": "",
-    "rarity": "Legendary"
+    "rarity": "Legendary",
+    "disabled": false,
+    "powers": [
+      "Taunt"
+    ]
   },
   {
     "name": "Moose",
@@ -52,9 +54,9 @@
     "flavorText": "A loyal companion, guardian of the pack, thief of the banquet table.",
     "vibe": 1,
     "stamina": 3,
-    "power1": "",
-    "power2": "",
-    "rarity": "Legendary"
+    "rarity": "Legendary",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Ginevra",
@@ -71,9 +73,11 @@
     "flavorText": "A beacon of calm and divine grace, standing tall amidst the whirlwind of celebration.",
     "vibe": 2,
     "stamina": 4,
-    "power1": "Taunt",
-    "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false,
+    "powers": [
+      "Taunt"
+    ]
   },
   {
     "name": "Lauriel",
@@ -90,9 +94,9 @@
     "flavorText": "Bringing delicate beauty and fey magic to wild, untamed paths.",
     "vibe": 1,
     "stamina": 1,
-    "power1": "",
-    "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Becka",
@@ -109,9 +113,9 @@
     "flavorText": "Her melody weaves strength into the hearts of her sisters.",
     "vibe": 2,
     "stamina": 2,
-    "power1": "",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Laurena",
@@ -128,9 +132,11 @@
     "flavorText": "A flash of bright laughter and gnomish agility across the polished floor.",
     "vibe": 1,
     "stamina": 2,
-    "power1": "First Dance",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": [
+      "First Dance"
+    ]
   },
   {
     "name": "Millia",
@@ -147,9 +153,11 @@
     "flavorText": "Infiltrating the high feast with feline grace and mischievous smile.",
     "vibe": 2,
     "stamina": 2,
-    "power1": "VIP",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": [
+      "VIP"
+    ]
   },
   {
     "name": "Andor",
@@ -166,9 +174,11 @@
     "flavorText": "Every spell he casts tonight was rehearsed a hundred times before.",
     "vibe": 1,
     "stamina": 2,
-    "power1": "First Dance",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": [
+      "First Dance"
+    ]
   },
   {
     "name": "Sebas",
@@ -185,9 +195,11 @@
     "flavorText": "His words rally the hall; his melody sets the pace of the evening.",
     "vibe": 3,
     "stamina": 3,
-    "power1": "Toasty",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": [
+      "Toasty"
+    ]
   },
   {
     "name": "Nathariel",
@@ -204,9 +216,11 @@
     "flavorText": "The circle holds because his blade never wavers.",
     "vibe": 2,
     "stamina": 3,
-    "power1": "Taunt",
-    "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false,
+    "powers": [
+      "Taunt"
+    ]
   },
   {
     "name": "Thom",
@@ -223,9 +237,11 @@
     "flavorText": "Forging lifelong bonds and ingenious contraptions with equal skill.",
     "vibe": 3,
     "stamina": 3,
-    "power1": "Toasty",
-    "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false,
+    "powers": [
+      "Toasty"
+    ]
   },
   {
     "name": "Mac'Kee",
@@ -242,9 +258,11 @@
     "flavorText": "Moving through the shadows, always ensuring the groom's cup is full.",
     "vibe": 1,
     "stamina": 2,
-    "power1": "VIP",
-    "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false,
+    "powers": [
+      "VIP"
+    ]
   },
   {
     "name": "Sir Johan",
@@ -261,9 +279,11 @@
     "flavorText": "Where he stands, joy holds. No force can diminish it.",
     "vibe": 1,
     "stamina": 4,
-    "power1": "Taunt",
-    "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false,
+    "powers": [
+      "Taunt"
+    ]
   },
   {
     "name": "Juliera",
@@ -280,9 +300,9 @@
     "flavorText": "Nothing touches her daughter tonight. Nothing.",
     "vibe": 2,
     "stamina": 3,
-    "power1": "",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Denarion",
@@ -299,9 +319,9 @@
     "flavorText": "Quiet hands and steady faith, the foundation no storm can shake.",
     "vibe": 1,
     "stamina": 5,
-    "power1": "",
-    "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Johara",
@@ -318,9 +338,9 @@
     "flavorText": "She knew what you needed before you walked through the door.",
     "vibe": 3,
     "stamina": 2,
-    "power1": "",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Stev'arn",
@@ -337,9 +357,9 @@
     "flavorText": "He doesn't raise his voice. He doesn't need to.",
     "vibe": 3,
     "stamina": 3,
-    "power1": "",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Danthor",
@@ -356,9 +376,9 @@
     "flavorText": "Need something impossible? He knows a guy. He's always the guy.",
     "vibe": 4,
     "stamina": 3,
-    "power1": "",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Elenara",
@@ -375,9 +395,11 @@
     "flavorText": "She arrived screaming. The room was already louder for it.",
     "vibe": 3,
     "stamina": 3,
-    "power1": "Toasty",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": [
+      "Toasty"
+    ]
   },
   {
     "name": "Roswyn",
@@ -394,9 +416,11 @@
     "flavorText": "Blink and she's gone, halfway across the hall, grinning.",
     "vibe": 2,
     "stamina": 2,
-    "power1": "VIP",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": [
+      "VIP"
+    ]
   },
   {
     "name": "Matthane",
@@ -413,9 +437,11 @@
     "flavorText": "The family's honour and the open bar, both under his watch.",
     "vibe": 2,
     "stamina": 5,
-    "power1": "Taunt",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": [
+      "Taunt"
+    ]
   },
   {
     "name": "Ceryth",
@@ -432,9 +458,9 @@
     "flavorText": "Every fallen friend fuels a fiercer brew. She toasts the loudest.",
     "vibe": 1,
     "stamina": 4,
-    "power1": "",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Harrix",
@@ -451,9 +477,9 @@
     "flavorText": "Time bends for those curious enough to pull the right thread.",
     "vibe": 2,
     "stamina": 2,
-    "power1": "",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Kael'se",
@@ -470,9 +496,11 @@
     "flavorText": "All smiles and warmth, until the blade catches the light.",
     "vibe": 2,
     "stamina": 3,
-    "power1": "VIP",
-    "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false,
+    "powers": [
+      "VIP"
+    ]
   },
   {
     "name": "Bren & Kathra",
@@ -489,9 +517,9 @@
     "flavorText": "Together they mend what was broken, calling lost magic back to life.",
     "vibe": 1,
     "stamina": 3,
-    "power1": "",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Alfarion",
@@ -508,9 +536,11 @@
     "flavorText": "He grabs the weary by the collar and hurls them back to life.",
     "vibe": 2,
     "stamina": 2,
-    "power1": "First Dance",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": [
+      "First Dance"
+    ]
   },
   {
     "name": "Joshiel",
@@ -527,9 +557,11 @@
     "flavorText": "The wind shifts before anyone notices. He noticed first.",
     "vibe": 2,
     "stamina": 2,
-    "power1": "VIP",
-    "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false,
+    "powers": [
+      "VIP"
+    ]
   },
   {
     "name": "Lirien & Maeda",
@@ -546,9 +578,9 @@
     "flavorText": "One lifts you up, the other holds you steady. Always in tandem.",
     "vibe": 2,
     "stamina": 2,
-    "power1": "",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Andrik",
@@ -565,9 +597,11 @@
     "flavorText": "No one saw him arrive. No one saw him leave. The canap\u00e9s vanished.",
     "vibe": 1,
     "stamina": 3,
-    "power1": "VIP",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": [
+      "VIP"
+    ]
   },
   {
     "name": "Garyn",
@@ -584,9 +618,11 @@
     "flavorText": "The smallest voice in the room. The one you'll remember longest.",
     "vibe": 2,
     "stamina": 2,
-    "power1": "First Dance",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": [
+      "First Dance"
+    ]
   },
   {
     "name": "Alexiel",
@@ -603,9 +639,9 @@
     "flavorText": "Fresh from the academies, her healing hands keep the revel alive.",
     "vibe": 1,
     "stamina": 2,
-    "power1": "",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Alaran",
@@ -622,9 +658,11 @@
     "flavorText": "He hits the floor and the floor hits back. The crowd goes wild.",
     "vibe": 2,
     "stamina": 4,
-    "power1": "First Dance",
-    "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false,
+    "powers": [
+      "First Dance"
+    ]
   },
   {
     "name": "Robren",
@@ -641,9 +679,9 @@
     "flavorText": "Built like a keg and twice as stubborn. He won't let them fall.",
     "vibe": 3,
     "stamina": 2,
-    "power1": "",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Alisara",
@@ -660,9 +698,9 @@
     "flavorText": "Her light doesn't blaze, it settles, like dawn after a long night.",
     "vibe": 1,
     "stamina": 4,
-    "power1": "",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Matteus",
@@ -679,9 +717,11 @@
     "flavorText": "He doesn't dance. He strikes. The crowd can't tell the difference.",
     "vibe": 3,
     "stamina": 2,
-    "power1": "First Dance",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": [
+      "First Dance"
+    ]
   },
   {
     "name": "Benthis",
@@ -698,9 +738,9 @@
     "flavorText": "He shook a patron's hand once. The party hasn't stopped since.",
     "vibe": 2,
     "stamina": 3,
-    "power1": "",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Adamus",
@@ -717,9 +757,11 @@
     "flavorText": "The forest has no walls. Neither does the dance floor, to him.",
     "vibe": 2,
     "stamina": 3,
-    "power1": "Taunt",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": [
+      "Taunt"
+    ]
   },
   {
     "name": "Cristahn",
@@ -736,9 +778,9 @@
     "flavorText": "The music drops, the floor clears, and he is already moving.",
     "vibe": 3,
     "stamina": 3,
-    "power1": "",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Stevarr",
@@ -755,9 +797,11 @@
     "flavorText": "He walked here from the peaks. He'll walk further before dawn.",
     "vibe": 1,
     "stamina": 2,
-    "power1": "First Dance",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": [
+      "First Dance"
+    ]
   },
   {
     "name": "Rhodan",
@@ -774,9 +818,9 @@
     "flavorText": "Where he stands, roots rise and shields grow around those he loves.",
     "vibe": 1,
     "stamina": 2,
-    "power1": "",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Gorgon",
@@ -793,9 +837,9 @@
     "flavorText": "His platters arrive before the hunger does. Always watching.",
     "vibe": 3,
     "stamina": 2,
-    "power1": "",
-    "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Sonus",
@@ -812,9 +856,9 @@
     "flavorText": "Manipulating the sonic frequencies to dictate the rhythm of combat.",
     "vibe": 2,
     "stamina": 3,
-    "power1": "",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Brom",
@@ -831,9 +875,11 @@
     "flavorText": "No glass runs dry on his watch. No brawl escapes his grip.",
     "vibe": 1,
     "stamina": 3,
-    "power1": "Taunt",
-    "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false,
+    "powers": [
+      "Taunt"
+    ]
   },
   {
     "name": "Logistica",
@@ -850,9 +896,9 @@
     "flavorText": "A hundred threads. A thousand outcomes. She chose this one.",
     "vibe": 1,
     "stamina": 4,
-    "power1": "",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Orpheus",
@@ -869,9 +915,9 @@
     "flavorText": "Strumming strings that warp the fabric of the room.",
     "vibe": 2,
     "stamina": 2,
-    "power1": "",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Crys",
@@ -888,9 +934,9 @@
     "flavorText": "Infusing sweet enchantments into tiers of pure power.",
     "vibe": 1,
     "stamina": 3,
-    "power1": "",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Maloki",
@@ -907,9 +953,11 @@
     "flavorText": "Securing the getaway route through deep, cosmic pacts.",
     "vibe": 1,
     "stamina": 2,
-    "power1": "Last Call",
-    "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false,
+    "powers": [
+      "Last Call"
+    ]
   },
   {
     "name": "Cake Cutting",
@@ -926,11 +974,10 @@
     "flavorText": "The first slice falls, and the room holds its breath.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Best Man's Toast",
@@ -947,11 +994,10 @@
     "flavorText": "He raises the glass. The hall falls silent. Then, chaos.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Bouquet Toss",
@@ -968,11 +1014,10 @@
     "flavorText": "Flowers arc through the air. Someone's plans just shattered.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "First Look",
@@ -989,11 +1034,10 @@
     "flavorText": "Their eyes meet across the hall, and all secrets are laid bare.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true,
+    "powers": []
   },
   {
     "name": "Lost Ring Panic",
@@ -1010,11 +1054,10 @@
     "flavorText": "It was right here a second ago. Nobody move.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Epic",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true,
+    "powers": []
   },
   {
     "name": "Shot Trolley",
@@ -1031,11 +1074,10 @@
     "flavorText": "The trolley rolls in. Discipline rolls out.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Open Bar Rush",
@@ -1052,11 +1094,10 @@
     "flavorText": "Free drinks were a mistake. A glorious, beautiful mistake.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true,
+    "powers": []
   },
   {
     "name": "Late Night Buffet",
@@ -1073,11 +1114,10 @@
     "flavorText": "Second wind served on a silver platter.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Sparkler Send-off",
@@ -1094,11 +1134,10 @@
     "flavorText": "A thousand sparks for a love that will outlast them all.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Champagne Fountain",
@@ -1115,11 +1154,10 @@
     "flavorText": "Golden bubbles rise. So does every spirit in the room.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Speeches Drag On",
@@ -1136,11 +1174,10 @@
     "flavorText": "And in conclusion... there is no conclusion.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true,
+    "powers": []
   },
   {
     "name": "Hanna & Cael",
@@ -1157,9 +1194,9 @@
     "flavorText": "The right tool, the right moment, nothing stays broken for long.",
     "vibe": 2,
     "stamina": 2,
-    "power1": "",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Tie Around Head",
@@ -1176,11 +1213,10 @@
     "flavorText": "Dignity left three drinks ago. What remains is unstoppable.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Cocktail Hour",
@@ -1197,11 +1233,10 @@
     "flavorText": "The quiet lull between storms, where old friends return.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Wedding Crashers",
@@ -1218,11 +1253,10 @@
     "flavorText": "No invitation? No problem.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Last Dance Circle",
@@ -1239,11 +1273,10 @@
     "flavorText": "The final song begins. Everyone knows what it means.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true,
+    "powers": []
   },
   {
     "name": "Claera & Haeris",
@@ -1260,9 +1293,9 @@
     "flavorText": "What one begins, the other perfects. Two minds, one current.",
     "vibe": 2,
     "stamina": 2,
-    "power1": "",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Glow Stick Sword",
@@ -1279,11 +1312,10 @@
     "flavorText": "Neon fury in the palm of your hand.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Champagne Flute",
@@ -1300,11 +1332,10 @@
     "flavorText": "Raise it high. The moment belongs to you.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Epic",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Pocket Flask",
@@ -1321,11 +1352,10 @@
     "flavorText": "One sip for courage. Two for recklessness.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true,
+    "powers": []
   },
   {
     "name": "Cufflinks of Power",
@@ -1342,11 +1372,10 @@
     "flavorText": "Subtle power, clasped at the wrist.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Lace Veil",
@@ -1363,11 +1392,10 @@
     "flavorText": "Worn by those who walk beside the bride.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Pocket Watch",
@@ -1384,11 +1412,10 @@
     "flavorText": "Time slows for those who carry it.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true,
+    "powers": []
   },
   {
     "name": "Novelty Sunglasses",
@@ -1405,11 +1432,10 @@
     "flavorText": "No one looks cool in them. Everyone wears them.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true,
+    "powers": []
   },
   {
     "name": "Vitality Boutonniere",
@@ -1426,11 +1452,10 @@
     "flavorText": "A single bloom that refuses to wilt.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true,
+    "powers": []
   },
   {
     "name": "Wedding Ring",
@@ -1447,11 +1472,10 @@
     "flavorText": "Two halves of an unbreakable circle.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Slice of Cake",
@@ -1464,15 +1488,14 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "[Grants]: +1 Stamina. [Arrive]: Fully heal the attached Character's Stamina.",
+    "abilities": "[Grants]: +1 Stamina. [Arrive]: Draw 1 card from your deck.",
     "flavorText": "One bite and the weariness melts away.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Epic",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Polaroid Camera",
@@ -1489,11 +1512,10 @@
     "flavorText": "Every flash captures a memory worth fighting for.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true,
+    "powers": []
   },
   {
     "name": "Confetti Cannon",
@@ -1506,15 +1528,14 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "[Grants]: +1 Vibe. [Last Call]: Deal 2 damage to all ready enemy Characters.",
+    "abilities": "[Grants]: +1 Vibe. [Last Call]: Deal 2 damage to 1 target enemy Character.",
     "flavorText": "The last surprise is always the loudest.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Table Seating Chart",
@@ -1531,11 +1552,10 @@
     "flavorText": "Assigned with purpose. Enforced without mercy.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Favor Mints",
@@ -1552,11 +1572,10 @@
     "flavorText": "Small enough to pocket. Strong enough to matter.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "Golden Pen",
@@ -1573,11 +1592,10 @@
     "flavorText": "Every word written with it carries weight.",
     "vibe": "",
     "stamina": "",
-    "power1": "",
-    "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false,
+    "powers": []
   },
   {
     "name": "The Triad",
@@ -1594,8 +1612,8 @@
     "flavorText": "Three voices, one purpose. Whatever the hour demands, they answer.",
     "vibe": 3,
     "stamina": 3,
-    "power1": "",
-    "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false,
+    "powers": []
   }
 ]
