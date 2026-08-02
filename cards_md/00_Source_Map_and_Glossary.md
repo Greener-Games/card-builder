@@ -2,7 +2,7 @@
 
 ## Document System Overview
 
-This workspace constitutes a fully realized, mathematically balanced Trading Card Game (TCG) designed for wedding guests. It features a compressed 20-card deck format optimized for ultra-fast, casual gameplay (5–10 minute match duration, <5 minute rules onboarding). To ensure optimal performance, the core design documentation is modularized into distinct thematic references:
+This workspace constitutes a fully realized, mathematically balanced Trading Card Game (TCG) designed for wedding guests. It features a compressed 12-card deck format optimized for ultra-fast, casual gameplay (5–10 minute match duration, <5 minute rules onboarding). To ensure optimal performance, the core design documentation is modularized into distinct thematic references:
 
 1. **00_Source_Map_and_Glossary**: Cross-reference map and explicit technical vocabulary definitions.
 2. **01_TCG_Rulebook**: Full operational engine, turn phase sequences, resource modeling, and synchronous combat rules.
@@ -16,9 +16,9 @@ This workspace constitutes a fully realized, mathematically balanced Trading Car
 
 The following core terms represent programmatic rules engines. Prioritize these strict mechanical definitions over metaphorical interpretations:
 
-* **Joy**: The definitive win-condition metric. Both players start at 0 Joy. The first player to reach 20 Joy wins immediately. Joy cannot be reduced below 0.
+* **Joy**: The definitive win-condition metric. Both players start at 0 Joy. The first player to reach 12 Joy wins immediately. Joy cannot be reduced below 0.
 * **Drinks**: The primary energy/mana economy used to pay the deployment cost of cards. Players start at 1 Max Drink on Turn 1 and gain +1 Max Drink per turn, up to a hard cap of 5 Max Drinks. Drinks refill fully at the start of each player's turn.
-* **Hand Size**: Players begin with an opening hand of 4 cards. The base Maximum Hand Size is 5 cards. During Phase D (End Phase), players must discard down to their active maximum hand size.
+* **Hand Size**: Players begin with an opening hand of 3 cards. The base Maximum Hand Size is 5 cards. During Phase D (End Phase), players must discard down to their active maximum hand size.
 * **Vibe**: The offensive power rating of a Character card. This dictates how much damage is dealt during combat and how much Joy is generated during a Direct Toast.
 * **Stamina**: The health or structural resilience of a Character card. If a Character's Stamina reaches 0 or lower, it is immediately routed to the Discard Pile.
 * **Arrive**: A keyword trigger indicating a one-time card effect that resolves immediately upon playing that card directly from the hand onto the Stage. This trigger does not fire if a card is brought into play from the deck, discard pile, or via another card effect.
