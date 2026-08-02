@@ -970,7 +970,7 @@
     "class": "Moment",
     "faction": "",
     "ancestry": "",
-    "abilities": "Choose 1 allied Character on the Stage. Double their current Vibe and Stamina metrics until the end of the turn.",
+    "abilities": "Choose 1 allied Character on the Stage. Double their current Vibe and Stamina until the end of the turn.",
     "flavorText": "The first slice falls, and the room holds its breath.",
     "vibe": "",
     "stamina": "",
