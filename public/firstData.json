@@ -16,7 +16,8 @@
     "stamina": 4,
     "power1": "",
     "power2": "",
-    "rarity": "Legendary"
+    "rarity": "Legendary",
+    "disabled": false
   },
   {
     "name": "Tomas",
@@ -35,7 +36,8 @@
     "stamina": 5,
     "power1": "Taunt",
     "power2": "",
-    "rarity": "Legendary"
+    "rarity": "Legendary",
+    "disabled": false
   },
   {
     "name": "Moose",
@@ -54,7 +56,8 @@
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Legendary"
+    "rarity": "Legendary",
+    "disabled": false
   },
   {
     "name": "Ginevra",
@@ -73,7 +76,8 @@
     "stamina": 4,
     "power1": "Taunt",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false
   },
   {
     "name": "Lauriel",
@@ -92,7 +96,8 @@
     "stamina": 1,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false
   },
   {
     "name": "Becka",
@@ -111,7 +116,8 @@
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Laurena",
@@ -130,7 +136,8 @@
     "stamina": 2,
     "power1": "First Dance",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Millia",
@@ -149,7 +156,8 @@
     "stamina": 2,
     "power1": "VIP",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Andor",
@@ -168,7 +176,8 @@
     "stamina": 2,
     "power1": "First Dance",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Sebas",
@@ -187,7 +196,8 @@
     "stamina": 3,
     "power1": "Toasty",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Nathariel",
@@ -206,7 +216,8 @@
     "stamina": 3,
     "power1": "Taunt",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false
   },
   {
     "name": "Thom",
@@ -225,7 +236,8 @@
     "stamina": 3,
     "power1": "Toasty",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false
   },
   {
     "name": "Mac'Kee",
@@ -244,7 +256,8 @@
     "stamina": 2,
     "power1": "VIP",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false
   },
   {
     "name": "Sir Johan",
@@ -263,7 +276,8 @@
     "stamina": 4,
     "power1": "Taunt",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false
   },
   {
     "name": "Juliera",
@@ -282,7 +296,8 @@
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Denarion",
@@ -301,7 +316,8 @@
     "stamina": 5,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false
   },
   {
     "name": "Johara",
@@ -320,7 +336,8 @@
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Stev'arn",
@@ -339,7 +356,8 @@
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Danthor",
@@ -358,7 +376,8 @@
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Elenara",
@@ -377,7 +396,8 @@
     "stamina": 3,
     "power1": "Toasty",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Roswyn",
@@ -396,7 +416,8 @@
     "stamina": 2,
     "power1": "VIP",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Matthane",
@@ -415,7 +436,8 @@
     "stamina": 5,
     "power1": "Taunt",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Ceryth",
@@ -434,7 +456,8 @@
     "stamina": 4,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Harrix",
@@ -453,7 +476,8 @@
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Kael'se",
@@ -472,7 +496,8 @@
     "stamina": 3,
     "power1": "VIP",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false
   },
   {
     "name": "Bren & Kathra",
@@ -491,7 +516,8 @@
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Alfarion",
@@ -510,7 +536,8 @@
     "stamina": 2,
     "power1": "First Dance",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Joshiel",
@@ -529,7 +556,8 @@
     "stamina": 2,
     "power1": "VIP",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false
   },
   {
     "name": "Lirien & Maeda",
@@ -548,7 +576,8 @@
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Andrik",
@@ -562,12 +591,13 @@
     "faction": "Friends",
     "ancestry": "Human",
     "abilities": "[Ongoing]: Cannot attack, but CAN execute Direct Toasts. [Arrive]: Draw 1 card.",
-    "flavorText": "No one saw him arrive. No one saw him leave. The canapés vanished.",
+    "flavorText": "No one saw him arrive. No one saw him leave. The canap\u00e9s vanished.",
     "vibe": 1,
     "stamina": 3,
     "power1": "VIP",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Garyn",
@@ -586,7 +616,8 @@
     "stamina": 2,
     "power1": "First Dance",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Alexiel",
@@ -605,7 +636,8 @@
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Alaran",
@@ -624,7 +656,8 @@
     "stamina": 4,
     "power1": "First Dance",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false
   },
   {
     "name": "Robren",
@@ -643,7 +676,8 @@
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Alisara",
@@ -662,7 +696,8 @@
     "stamina": 4,
     "power1": "",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Matteus",
@@ -681,7 +716,8 @@
     "stamina": 2,
     "power1": "First Dance",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Benthis",
@@ -700,7 +736,8 @@
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Adamus",
@@ -719,7 +756,8 @@
     "stamina": 3,
     "power1": "Taunt",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Cristahn",
@@ -738,7 +776,8 @@
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Stevarr",
@@ -757,7 +796,8 @@
     "stamina": 2,
     "power1": "First Dance",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Rhodan",
@@ -776,7 +816,8 @@
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Gorgon",
@@ -795,7 +836,8 @@
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false
   },
   {
     "name": "Sonus",
@@ -814,7 +856,8 @@
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Brom",
@@ -833,7 +876,8 @@
     "stamina": 3,
     "power1": "Taunt",
     "power2": "",
-    "rarity": "Epic"
+    "rarity": "Epic",
+    "disabled": false
   },
   {
     "name": "Logistica",
@@ -852,7 +896,8 @@
     "stamina": 4,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Orpheus",
@@ -871,7 +916,8 @@
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Crys",
@@ -890,7 +936,8 @@
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Maloki",
@@ -909,7 +956,8 @@
     "stamina": 2,
     "power1": "Last Call",
     "power2": "",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "disabled": false
   },
   {
     "name": "Cake Cutting",
@@ -930,7 +978,7 @@
     "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Best Man's Toast",
@@ -951,7 +999,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Bouquet Toss",
@@ -972,7 +1020,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "First Look",
@@ -993,7 +1041,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true
   },
   {
     "name": "Lost Ring Panic",
@@ -1014,7 +1062,7 @@
     "power2": "",
     "rarity": "Epic",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true
   },
   {
     "name": "Shot Trolley",
@@ -1035,7 +1083,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Open Bar Rush",
@@ -1056,7 +1104,7 @@
     "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true
   },
   {
     "name": "Late Night Buffet",
@@ -1077,7 +1125,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Sparkler Send-off",
@@ -1098,7 +1146,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Champagne Fountain",
@@ -1119,7 +1167,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Speeches Drag On",
@@ -1140,7 +1188,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true
   },
   {
     "name": "Hanna & Cael",
@@ -1159,7 +1207,8 @@
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Tie Around Head",
@@ -1180,7 +1229,7 @@
     "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Cocktail Hour",
@@ -1201,7 +1250,7 @@
     "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Wedding Crashers",
@@ -1222,7 +1271,7 @@
     "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Last Dance Circle",
@@ -1243,7 +1292,7 @@
     "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true
   },
   {
     "name": "Claera & Haeris",
@@ -1262,7 +1311,8 @@
     "stamina": 2,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   },
   {
     "name": "Glow Stick Sword",
@@ -1283,7 +1333,7 @@
     "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Champagne Flute",
@@ -1304,7 +1354,7 @@
     "power2": "",
     "rarity": "Epic",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Pocket Flask",
@@ -1325,7 +1375,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true
   },
   {
     "name": "Cufflinks of Power",
@@ -1346,7 +1396,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Lace Veil",
@@ -1367,7 +1417,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Pocket Watch",
@@ -1388,7 +1438,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true
   },
   {
     "name": "Novelty Sunglasses",
@@ -1409,7 +1459,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true
   },
   {
     "name": "Vitality Boutonniere",
@@ -1430,7 +1480,7 @@
     "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true
   },
   {
     "name": "Wedding Ring",
@@ -1451,7 +1501,7 @@
     "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Slice of Cake",
@@ -1464,7 +1514,7 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "[Grants]: +1 Stamina. [Arrive]: Fully heal the attached Character's Stamina.",
+    "abilities": "[Grants]: +1 Stamina. [Arrive]: Draw 1 card from your deck.",
     "flavorText": "One bite and the weariness melts away.",
     "vibe": "",
     "stamina": "",
@@ -1472,7 +1522,7 @@
     "power2": "",
     "rarity": "Epic",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Polaroid Camera",
@@ -1493,7 +1543,7 @@
     "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": true
   },
   {
     "name": "Confetti Cannon",
@@ -1506,7 +1556,7 @@
     "class": "Favour",
     "faction": "",
     "ancestry": "",
-    "abilities": "[Grants]: +1 Vibe. [Last Call]: Deal 2 damage to all ready enemy Characters.",
+    "abilities": "[Grants]: +1 Vibe. [Last Call]: Deal 2 damage to 1 target enemy Character.",
     "flavorText": "The last surprise is always the loudest.",
     "vibe": "",
     "stamina": "",
@@ -1514,7 +1564,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Table Seating Chart",
@@ -1535,7 +1585,7 @@
     "power2": "",
     "rarity": "Rare",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Favor Mints",
@@ -1556,7 +1606,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "Golden Pen",
@@ -1577,7 +1627,7 @@
     "power2": "",
     "rarity": "Common",
     "copyrightText": "E&T 2026",
-    "manaImage": "/mana_crystal_silver_1784118155349.png"
+    "disabled": false
   },
   {
     "name": "The Triad",
@@ -1596,6 +1646,7 @@
     "stamina": 3,
     "power1": "",
     "power2": "",
-    "rarity": "Common"
+    "rarity": "Common",
+    "disabled": false
   }
 ]

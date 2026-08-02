@@ -1,72 +1,14 @@
 <script setup lang="ts">
-import { ref, reactive, nextTick, onMounted, onUnmounted, computed } from 'vue'
+import { ref, reactive, nextTick, onMounted, onUnmounted } from 'vue'
 import CardPreview from './CardPreview.vue'
 import GradingLabel from './GradingLabel.vue'
+import DeckStats from './DeckStats.vue'
 import { exportSingleCard, getCardDataUrl } from '../utils/cardExporter'
 import JSZip from 'jszip'
 import { toPng } from 'html-to-image'
+import { cards, gridColumns, displayCards, processFile, loadFirstData } from '../store/deckStore'
+import { usePanZoom } from '../composables/usePanZoom'
 
-const cards = ref<any[]>([])
-const gridColumns = ref(0)
-const activeStatTab = ref('factions')
-
-
-const deckStats = computed(() => {
-  const stats = {
-    total: cards.value.length,
-    characters: 0,
-    favours: 0,
-    moments: 0,
-    factions: {} as Record<string, number>,
-    ancestries: {} as Record<string, number>,
-    classes: {} as Record<string, number>
-  }
-  
-  cards.value.forEach(card => {
-    if (card.class === 'Favour') {
-      stats.favours++
-    } else if (card.class === 'Moment') {
-      stats.moments++
-    } else {
-      stats.characters++
-      if (card.faction) {
-        stats.factions[card.faction] = (stats.factions[card.faction] || 0) + 1
-      }
-      if (card.ancestry) {
-        stats.ancestries[card.ancestry] = (stats.ancestries[card.ancestry] || 0) + 1
-      }
-      if (card.class) {
-        stats.classes[card.class] = (stats.classes[card.class] || 0) + 1
-      }
-    }
-  })
-  
-  return stats
-})
-
-const getCardGroupKey = (card: any) => {
-  if (card.class === 'Moment') return 'Moments'
-  if (card.class === 'Favour') return 'Favours'
-  return card.faction ? `${card.faction}` : 'Other'
-}
-
-const displayCards = computed(() => {
-  if (!cards.value.length) return []
-  
-  const groupOrder: string[] = []
-  const groupMap: Record<string, any[]> = {}
-
-  cards.value.forEach(card => {
-    const key = getCardGroupKey(card)
-    if (!groupMap[key]) {
-      groupMap[key] = []
-      groupOrder.push(key)
-    }
-    groupMap[key].push(card)
-  })
-
-  return groupOrder.flatMap(key => groupMap[key])
-})
 const exportScale = ref<number | string>('bleed')
 const isExportingBatch = ref(false)
 const exportProgress = reactive({ current: 0, total: 0 })
@@ -108,7 +50,6 @@ const exportGradingLabel = async () => {
     alert('Failed to export label PNG.')
   }
 }
-
 
 const exportSelectedCard = async () => {
   if (!selectedCard.value) return
@@ -174,114 +115,22 @@ const handleExportAllCards = async () => {
   }
 }
 
-const processFile = (file: File) => {
-  if (file.type !== "application/json" && !file.name.endsWith(".json")) {
-    alert("Please select a valid JSON file.")
-    return
-  }
-  const reader = new FileReader()
-  reader.onload = (e) => {
-    try {
-      const data = JSON.parse(e.target?.result as string)
-      if (Array.isArray(data)) {
-        cards.value = data
-        // Reset view when new cards are loaded
-        scale.value = 1
-        translateX.value = 0
-        translateY.value = 0
-      } else {
-        alert("JSON should be an array of card objects.")
-      }
-    } catch (err) {
-      alert("Failed to parse JSON file.")
-    }
-  }
-  reader.readAsText(file)
-}
+const { scale, translateX, translateY, isDragging, isDragClick, handleWheel, handleMouseDown, handleMouseMove, handleMouseUp, resetView, zoomIn, zoomOut } = usePanZoom()
 
 const handleFileUpload = (event: Event) => {
   const target = event.target as HTMLInputElement
   if (!target.files?.length) return
-  processFile(target.files[0])
+  processFile(target.files[0], resetView)
   target.value = '' // Allow re-uploading the same file
 }
 
 const handleDrop = (event: DragEvent) => {
   isDragOver.value = false
   if (!event.dataTransfer?.files?.length) return
-  processFile(event.dataTransfer.files[0])
-}
-
-// Pan and Zoom logic
-const scale = ref(1)
-const translateX = ref(0)
-const translateY = ref(0)
-const isDragging = ref(false)
-const lastMouseX = ref(0)
-const lastMouseY = ref(0)
-
-const handleWheel = (e: WheelEvent) => {
-  if (selectedCard.value) return
-  e.preventDefault()
-  
-  const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
-  const mouseX = e.clientX - rect.left
-  const mouseY = e.clientY - rect.top
-
-  const zoomFactor = 0.05
-  const oldScale = scale.value
-  let newScale = oldScale
-
-  if (e.deltaY < 0) {
-    newScale = Math.min(oldScale + zoomFactor, 3)
-  } else {
-    newScale = Math.max(oldScale - zoomFactor, 0.1)
-  }
-
-  // Calculate unscaled mouse coordinates
-  const unscaledX = (mouseX - translateX.value) / oldScale
-  const unscaledY = (mouseY - translateY.value) / oldScale
-
-  // Update translation to keep the mouse point stationary
-  translateX.value = mouseX - unscaledX * newScale
-  translateY.value = mouseY - unscaledY * newScale
-  
-  scale.value = newScale
+  processFile(event.dataTransfer.files[0], resetView)
 }
 
 const selectedCard = ref<any>(null)
-const isDragClick = ref(false)
-
-const handleMouseDown = (e: MouseEvent) => {
-  if (selectedCard.value) return
-  if (e.button !== 0 && e.button !== 1 && e.button !== 2) return
-  isDragging.value = true
-  isDragClick.value = false
-  lastMouseX.value = e.clientX
-  lastMouseY.value = e.clientY
-}
-
-const handleMouseMove = (e: MouseEvent) => {
-  if (selectedCard.value) return
-  if (!isDragging.value) return
-  
-  const deltaX = e.clientX - lastMouseX.value
-  const deltaY = e.clientY - lastMouseY.value
-  
-  if (Math.abs(deltaX) > 2 || Math.abs(deltaY) > 2) {
-    isDragClick.value = true
-  }
-  
-  translateX.value += deltaX
-  translateY.value += deltaY
-  
-  lastMouseX.value = e.clientX
-  lastMouseY.value = e.clientY
-}
-
-const handleMouseUp = () => {
-  isDragging.value = false
-}
 
 const openCardModal = (card: any) => {
   if (!isDragClick.value) {
@@ -312,45 +161,35 @@ const handleKeyDown = (e: KeyboardEvent) => {
   }
 }
 
-const loadFirstData = async () => {
-  try {
-    const res = await fetch('/firstData.json')
-    if (!res.ok) throw new Error('Failed to fetch /firstData.json')
-    const data = await res.json()
-    if (Array.isArray(data)) {
-      cards.value = data
-      scale.value = 1
-      translateX.value = 0
-      translateY.value = 0
-    } else {
-      alert('firstData.json is not an array of card objects.')
-    }
-  } catch (err) {
-    console.error('Failed to load firstData.json:', err)
-    alert('Failed to load firstData.json.')
-  }
+// Window mouse events for global dragging
+const onWindowMouseMove = (e: MouseEvent) => {
+    handleMouseMove(e, !!selectedCard.value)
+}
+
+const onWindowMouseUp = () => {
+    handleMouseUp()
 }
 
 onMounted(() => {
-  window.addEventListener('mouseup', handleMouseUp)
-  window.addEventListener('mousemove', handleMouseMove)
+  window.addEventListener('mouseup', onWindowMouseUp)
+  window.addEventListener('mousemove', onWindowMouseMove)
   window.addEventListener('keydown', handleKeyDown)
   if (cards.value.length === 0) {
-    loadFirstData()
+    loadFirstData(resetView)
   }
 })
 
 onUnmounted(() => {
-  window.removeEventListener('mouseup', handleMouseUp)
-  window.removeEventListener('mousemove', handleMouseMove)
+  window.removeEventListener('mouseup', onWindowMouseUp)
+  window.removeEventListener('mousemove', onWindowMouseMove)
   window.removeEventListener('keydown', handleKeyDown)
 })
 </script>
 
 <template>
   <div class="grid-container" 
-       @wheel="handleWheel" 
-       @mousedown="handleMouseDown" 
+       @wheel="handleWheel($event, !!selectedCard)"
+       @mousedown="handleMouseDown($event, !!selectedCard)"
        @dragover.prevent="isDragOver = true"
        @dragleave.prevent="isDragOver = false"
        @drop.prevent="handleDrop"
@@ -360,14 +199,14 @@ onUnmounted(() => {
         Load JSON
         <input type="file" accept=".json" class="hidden-input" @change="handleFileUpload" />
       </label>
-      <button class="quick-load-btn" @click="loadFirstData" title="Load sample deck from firstData.json">
+      <button class="quick-load-btn" @click="() => loadFirstData(resetView)" title="Load sample deck from firstData.json">
         Quick Load (firstData.json)
       </button>
       <div class="zoom-controls">
-        <button @click="scale = Math.max(scale - 0.1, 0.1)">-</button>
+        <button @click="zoomOut()">-</button>
         <span>{{ Math.round(scale * 100) }}%</span>
-        <button @click="scale = Math.min(scale + 0.1, 3)">+</button>
-        <button @click="scale = 1; translateX = 0; translateY = 0">Reset</button>
+        <button @click="zoomIn()">+</button>
+        <button @click="resetView()">Reset</button>
       </div>
 
       <div class="toolbar-divider" v-if="cards.length > 0"></div>
@@ -398,38 +237,7 @@ onUnmounted(() => {
     </div>
 
     <!-- Deck Stats Panel -->
-    <div class="deck-stats-panel" v-if="cards.length > 0" @mousedown.stop>
-      <div class="stats-header">Deck Stats ({{ deckStats.total }})</div>
-      <div class="stat-row"><span>Characters:</span> <span>{{ deckStats.characters }}</span></div>
-      <div class="stat-row"><span>Favours:</span> <span>{{ deckStats.favours }}</span></div>
-      <div class="stat-row"><span>Moments:</span> <span>{{ deckStats.moments }}</span></div>
-      
-      <div class="stats-tabs" v-if="deckStats.characters > 0">
-        <button :class="{ active: activeStatTab === 'factions' }" @click="activeStatTab = 'factions'">Factions</button>
-        <button :class="{ active: activeStatTab === 'ancestries' }" @click="activeStatTab = 'ancestries'">Ancestries</button>
-        <button :class="{ active: activeStatTab === 'classes' }" @click="activeStatTab = 'classes'">Classes</button>
-      </div>
-
-      <div class="stat-breakdown-container">
-        <div v-if="activeStatTab === 'factions' && deckStats.characters > 0" class="stat-breakdown">
-          <div v-for="(count, faction) in deckStats.factions" :key="faction" class="stat-subrow">
-            <span>{{ faction || 'None' }}:</span> <span>{{ count }}</span>
-          </div>
-        </div>
-
-        <div v-if="activeStatTab === 'ancestries' && deckStats.characters > 0" class="stat-breakdown">
-          <div v-for="(count, ancestry) in deckStats.ancestries" :key="ancestry" class="stat-subrow">
-            <span>{{ ancestry || 'None' }}:</span> <span>{{ count }}</span>
-          </div>
-        </div>
-
-        <div v-if="activeStatTab === 'classes' && deckStats.characters > 0" class="stat-breakdown">
-          <div v-for="(count, cls) in deckStats.classes" :key="cls" class="stat-subrow">
-            <span>{{ cls || 'None' }}:</span> <span>{{ count }}</span>
-          </div>
-        </div>
-      </div>
-    </div>
+    <DeckStats v-if="cards.length > 0" />
 
     <div class="canvas-viewport">
       <div class="canvas-content" :style="{ transform: `translate(${translateX}px, ${translateY}px) scale(${scale})` }">
@@ -1027,97 +835,4 @@ onUnmounted(() => {
   font-weight: bold;
 }
 
-/* Deck Stats Panel */
-.deck-stats-panel {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  z-index: 100;
-  background: rgba(10, 10, 10, 0.9);
-  padding: 15px;
-  border-radius: 8px;
-  border: 1px solid var(--gold-dark);
-  color: white;
-  width: 280px;
-  font-family: var(--font-body);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-  max-height: calc(100vh - 40px);
-  overflow-y: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.deck-stats-panel .stats-header {
-  font-family: var(--font-heading);
-  color: var(--gold-primary);
-  font-size: 1.1rem;
-  font-weight: bold;
-  margin-bottom: 10px;
-  border-bottom: 1px solid #333;
-  padding-bottom: 5px;
-}
-
-.deck-stats-panel .stat-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 5px;
-  font-size: 0.9rem;
-}
-
-.stats-tabs {
-  display: flex;
-  gap: 5px;
-  margin-top: 15px;
-  margin-bottom: 5px;
-  border-bottom: 1px solid #444;
-  padding-bottom: 10px;
-}
-
-.stats-tabs button {
-  flex: 1;
-  background: transparent;
-  border: 1px solid #444;
-  color: #aaa;
-  cursor: pointer;
-  font-family: var(--font-heading);
-  font-size: 0.75rem;
-  padding: 6px 4px;
-  border-radius: 4px;
-  transition: all 0.2s;
-}
-
-.stats-tabs button:hover {
-  color: #fff;
-  border-color: #666;
-}
-
-.stats-tabs button.active {
-  background: rgba(212, 175, 55, 0.15);
-  color: var(--gold-light);
-  border-color: var(--gold-primary);
-}
-
-.stat-breakdown-container {
-  overflow-y: auto;
-  padding-right: 5px;
-  flex-grow: 1;
-}
-
-.deck-stats-panel .stat-breakdown {
-  margin-top: 10px;
-  padding-top: 5px;
-}
-
-.deck-stats-panel .breakdown-title {
-  display: none;
-}
-
-.deck-stats-panel .stat-subrow {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  color: #ccc;
-  margin-bottom: 3px;
-  padding-left: 10px;
-}
 </style>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { CLASSES, FACTIONS, ANCESTRIES, POWERS } from '../config/gameConstants'
 
 defineProps<{
   card: {
@@ -22,7 +23,7 @@ defineProps<{
     power2: string
     rarity: string
     copyrightText: string
-    manaImage: string
+    disabled?: boolean
   }
 }>()
 
@@ -105,43 +106,19 @@ const handleExport = () => {
       <div class="form-group">
         <label for="class">Class</label>
         <select id="class" v-model="card.class">
-          <option value="Barbarian">Barbarian</option>
-          <option value="Bard">Bard</option>
-          <option value="Cleric">Cleric</option>
-          <option value="Druid">Druid</option>
-          <option value="Fighter">Fighter</option>
-          <option value="Monk">Monk</option>
-          <option value="Paladin">Paladin</option>
-          <option value="Ranger">Ranger</option>
-          <option value="Rogue">Rogue</option>
-          <option value="Sorcerer">Sorcerer</option>
-          <option value="Warlock">Warlock</option>
-          <option value="Wizard">Wizard</option>
+          <option v-for="cls in CLASSES" :key="cls" :value="cls">{{ cls }}</option>
         </select>
       </div>
       <div class="form-group">
         <label for="faction">Faction</label>
         <select id="faction" v-model="card.faction">
-          <option value="The Couple">The Couple</option>
-          <option value="Bridal Party">Bridal Party</option>
-          <option value="Groomsmen">Groomsmen</option>
-          <option value="Family">Family</option>
-          <option value="In-Laws">In-Laws</option>
-          <option value="Staff">Staff</option>
-          <option value="Friends">Friends</option>
+          <option v-for="faction in FACTIONS" :key="faction" :value="faction">{{ faction }}</option>
         </select>
       </div>
       <div class="form-group">
         <label for="ancestry">Ancestry</label>
         <select id="ancestry" v-model="card.ancestry">
-          <option value="Human">Human</option>
-          <option value="Elf">Elf</option>
-          <option value="Half-Elf">Half-Elf</option>
-          <option value="Tiefling">Tiefling</option>
-          <option value="Halfling">Halfling</option>
-          <option value="Dwarf">Dwarf</option>
-          <option value="Half-Orc">Half-Orc</option>
-          <option value="Gnome">Gnome</option>
+          <option v-for="ancestry in ANCESTRIES" :key="ancestry" :value="ancestry">{{ ancestry }}</option>
         </select>
       </div>
     </div>
@@ -150,21 +127,13 @@ const handleExport = () => {
       <div class="form-group">
         <label for="power1">Power 1</label>
         <select id="power1" v-model="card.power1">
-          <option value="">None</option>
-          <option value="First Dance">First Dance</option>
-          <option value="VIP">VIP</option>
-          <option value="Taunt">Taunt</option>
-          <option value="Toasty">Toasty</option>
+          <option v-for="power in POWERS" :key="power.value" :value="power.value">{{ power.label }}</option>
         </select>
       </div>
       <div class="form-group">
         <label for="power2">Power 2</label>
         <select id="power2" v-model="card.power2">
-          <option value="">None</option>
-          <option value="First Dance">First Dance</option>
-          <option value="VIP">VIP</option>
-          <option value="Taunt">Taunt</option>
-          <option value="Toasty">Toasty</option>
+          <option v-for="power in POWERS" :key="power.value" :value="power.value">{{ power.label }}</option>
         </select>
       </div>
     </div>
@@ -198,6 +167,13 @@ const handleExport = () => {
       <div class="form-group">
         <label for="copyrightText">Copyright</label>
         <input id="copyrightText" v-model="card.copyrightText" type="text" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group" style="flex-direction: row; align-items: center; gap: 0.5rem;">
+        <input id="disabled" v-model="card.disabled" type="checkbox" style="width: auto; margin: 0;" />
+        <label for="disabled" style="margin: 0;">Disabled</label>
       </div>
     </div>
   </div>

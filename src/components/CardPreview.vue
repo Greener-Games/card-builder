@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch, nextTick, onMounted } from 'vue'
+import { FACTION_MAP } from '../config/gameConstants'
 
 const props = defineProps<{
   card: {
@@ -21,7 +22,6 @@ const props = defineProps<{
     power2: string
     rarity: string
     copyrightText: string
-    manaImage: string
   }
 }>()
 
@@ -149,19 +149,7 @@ const themeStyles = computed(() => {
     }
   }
 
-  const factionMap: Record<string, string> = {
-    "Bride": "gold",
-    "Groom": "gold",
-    "Good Boy": "gold",
-    "Bridal Party": "purple",
-    "Groomsmen": "blue",
-    "Family": "green",
-    "In-Laws": "red",
-    "Staff": "slate",
-    "Friends": "orange"
-  }
-
-  let themeKey = factionMap[props.card.faction]
+  let themeKey = FACTION_MAP[props.card.faction]
   if (!themeKey) {
     if (props.card.class === "Moment") themeKey = "teal"
     else if (props.card.class === "Favour") themeKey = "bronze"
