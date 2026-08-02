@@ -124,10 +124,13 @@ const handleExport = () => {
 
     <div class="form-row">
       <div class="form-group">
-        <label for="powers">Powers</label>
-        <select id="powers" v-model="card.powers" multiple size="4">
-          <option v-for="power in POWERS" :key="power.value" :value="power.value">{{ power.label }}</option>
-        </select>
+        <label>Powers</label>
+        <div class="checkbox-group">
+          <label v-for="power in POWERS" :key="power.value" class="checkbox-label">
+            <input type="checkbox" v-model="card.powers" :value="power.value" />
+            {{ power.label }}
+          </label>
+        </div>
       </div>
     </div>
 
@@ -270,5 +273,31 @@ input:focus, textarea:focus, select:focus {
   outline: none;
   border-color: var(--gold-primary);
   box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 4px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #ddd;
+  margin: 0;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  padding: 0;
 }
 </style>
