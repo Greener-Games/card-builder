@@ -233,7 +233,7 @@
     "class": "Artificer",
     "faction": "Groomsmen",
     "ancestry": "Human",
-    "abilities": "This card cannot be targeted by enemy Favour effects.",
+    "abilities": "[Arrive]: You may immediately attach 1 Favour from your hand to this Character without paying its Drink cost.",
     "flavorText": "Forging lifelong bonds and ingenious contraptions with equal skill.",
     "vibe": 3,
     "stamina": 3,
