@@ -118,8 +118,9 @@ const cssVars = computed(() => {
 
 <style scoped>
 .grading-label-container {
+  /* 72mm x 22mm real-world print size, kept at this CSS ratio so export scales without distortion */
   width: 825px;
-  height: 240px;
+  height: 252px;
   border-radius: 8px;
   display: flex;
   flex-direction: column;

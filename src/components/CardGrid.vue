@@ -3,9 +3,8 @@ import { ref, reactive, nextTick, onMounted, onUnmounted } from 'vue'
 import CardPreview from './CardPreview.vue'
 import GradingLabel from './GradingLabel.vue'
 import DeckStats from './DeckStats.vue'
-import { exportSingleCard, getCardDataUrl } from '../utils/cardExporter'
+import { exportSingleCard, getCardDataUrl, exportGradingLabelPng } from '../utils/cardExporter'
 import JSZip from 'jszip'
-import { toPng } from 'html-to-image'
 import { cards, gridColumns, displayCards, processFile, loadFirstData } from '../store/deckStore'
 import { usePanZoom } from '../composables/usePanZoom'
 
@@ -33,18 +32,7 @@ const exportGradingLabel = async () => {
   const el = gradingLabelRef.value?.$el || gradingLabelRef.value
   if (!el) return
   try {
-    const dataUrl = await toPng(el, {
-      pixelRatio: 4,
-      cacheBust: true,
-      style: { transform: 'none', transition: 'none' }
-    })
-    const link = document.createElement('a')
-    link.href = dataUrl
-    const safeName = selectedCard.value?.name?.replace(/[/\\?%*:|"<>]/g, '').trim() || 'card'
-    link.download = `${safeName}_label.png`
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
+    await exportGradingLabelPng(el, selectedCard.value?.name || 'card')
   } catch (err) {
     console.error('Failed to export label PNG:', err)
     alert('Failed to export label PNG.')
@@ -330,7 +318,8 @@ onUnmounted(() => {
               Export PNG
             </button>
           </div>
-          
+          <p style="font-size: 0.75rem; color: #999; margin: -8px 0 10px;">Prints at 72 x 22mm with a 3mm bleed (78 x 28mm PNG) for clean hand-cutting.</p>
+
           <div class="control-group">
             <label><span>Select Grade</span></label>
             <select v-model="labelGrade" style="background:#222;color:white;border:1px solid #555;padding:5px;border-radius:4px;margin-top:5px;width:100%;">
