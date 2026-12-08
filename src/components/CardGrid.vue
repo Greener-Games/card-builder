@@ -318,7 +318,7 @@ onUnmounted(() => {
               Export PNG
             </button>
           </div>
-          <p style="font-size: 0.75rem; color: #999; margin: -8px 0 10px;">Prints at 72 x 22mm with a 3mm bleed (78 x 28mm PNG) for clean hand-cutting.</p>
+          <p style="font-size: 0.75rem; color: #999; margin: -8px 0 10px;">Prints at 68 x 20mm trim with bleed (78 x 28mm PNG) for clean hand-cutting.</p>
 
           <div class="control-group">
             <label><span>Select Grade</span></label>

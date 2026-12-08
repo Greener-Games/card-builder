@@ -23,6 +23,10 @@ When outputting files to layout programs (such as Adobe InDesign or Adobe Illust
   - Internal Safety Zone Limit : $-3.0 mm$ inside the final trim line ($57.5 mm \times 82.9 mm$). All critical text (Card Names, Subtypes, Card Effects) must remain inside this boundary to protect against shifting blades during high-speed hydraulic die-cutting.
   - Resolution and Color Profile Target : All files must be exported at a minimum of $300 DPI$ utilizing the CMYK Coated FOGRA39 color profile to guarantee color parity between screens and physical cardstocks.
 
+  - Grading Slab / Header Label Dimensions : $68.0 mm \times 20.0 mm$ final trim line.
+    - Full Bleed Export Size : $78.0 mm \times 28.0 mm$ (incorporating $+5.0 mm$ horizontal and $+4.0 mm$ vertical bleed).
+    - Sheet Plate Layout : Optimized for 20-up duplex print signature sheets on standard A4 ($2 \times 10$ centered grid with $27.0 mm$ symmetrical side margins).
+
 ## 4. Local Short-Run Printing Partners (UK / Swindon Focus)
 
 For fast execution, prototyping, and final short-run delivery within Wiltshire or the wider UK region, the following specialized manufacturers are qualified for this specific cardstock specification:

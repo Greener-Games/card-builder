@@ -99,8 +99,9 @@ export async function getCardDataUrl(element: HTMLElement, scale: number | strin
 // Grading label print size: 72mm x 22mm trim, with a 3mm bleed on every edge
 // so slightly imprecise hand-cutting never exposes a white/blank gap.
 const MM_TO_PX_300DPI = 300 / 25.4
-const LABEL_WIDTH_MM = 72
-const LABEL_BLEED_MM = 3
+const LABEL_WIDTH_MM = 68
+const LABEL_BLEED_X_MM = 5
+const LABEL_BLEED_Y_MM = 4
 
 /**
  * Renders the grading label element to a PNG data URL sized for print at
@@ -111,7 +112,8 @@ const LABEL_BLEED_MM = 3
  */
 export async function getGradingLabelDataUrl(element: HTMLElement, bleedMultiplier: number = 1): Promise<string> {
   const contentWidthPx = Math.round(LABEL_WIDTH_MM * MM_TO_PX_300DPI * bleedMultiplier)
-  const bleedPx = Math.round(LABEL_BLEED_MM * MM_TO_PX_300DPI * bleedMultiplier)
+  const bleedXPx = Math.round(LABEL_BLEED_X_MM * MM_TO_PX_300DPI * bleedMultiplier)
+  const bleedYPx = Math.round(LABEL_BLEED_Y_MM * MM_TO_PX_300DPI * bleedMultiplier)
   const cssWidth = element.offsetWidth
   const pixelRatio = contentWidthPx / cssWidth
 
@@ -146,28 +148,28 @@ export async function getGradingLabelDataUrl(element: HTMLElement, bleedMultipli
 
   const cw = img.naturalWidth
   const ch = img.naturalHeight
-  const finalWidth = cw + bleedPx * 2
-  const finalHeight = ch + bleedPx * 2
+  const finalWidth = cw + bleedXPx * 2
+  const finalHeight = ch + bleedYPx * 2
 
   const canvas = document.createElement('canvas')
   canvas.width = finalWidth
   canvas.height = finalHeight
   const ctx = canvas.getContext('2d')
   if (ctx) {
-    // Main label
-    ctx.drawImage(img, bleedPx, bleedPx, cw, ch)
+    // Main label (centered at bleedXPx, bleedYPx)
+    ctx.drawImage(img, bleedXPx, bleedYPx, cw, ch)
 
     // Edges: stretch the outermost 1px strip outward to fill the bleed
-    ctx.drawImage(img, 0, 0, cw, 1, bleedPx, 0, cw, bleedPx) // top
-    ctx.drawImage(img, 0, ch - 1, cw, 1, bleedPx, bleedPx + ch, cw, bleedPx) // bottom
-    ctx.drawImage(img, 0, 0, 1, ch, 0, bleedPx, bleedPx, ch) // left
-    ctx.drawImage(img, cw - 1, 0, 1, ch, bleedPx + cw, bleedPx, bleedPx, ch) // right
+    ctx.drawImage(img, 0, 0, cw, 1, bleedXPx, 0, cw, bleedYPx) // top
+    ctx.drawImage(img, 0, ch - 1, cw, 1, bleedXPx, bleedYPx + ch, cw, bleedYPx) // bottom
+    ctx.drawImage(img, 0, 0, 1, ch, 0, bleedYPx, bleedXPx, ch) // left
+    ctx.drawImage(img, cw - 1, 0, 1, ch, bleedXPx + cw, bleedYPx, bleedXPx, ch) // right
 
-    // Corners: stretch the corner pixel into the corner square
-    ctx.drawImage(img, 0, 0, 1, 1, 0, 0, bleedPx, bleedPx) // top-left
-    ctx.drawImage(img, cw - 1, 0, 1, 1, bleedPx + cw, 0, bleedPx, bleedPx) // top-right
-    ctx.drawImage(img, 0, ch - 1, 1, 1, 0, bleedPx + ch, bleedPx, bleedPx) // bottom-left
-    ctx.drawImage(img, cw - 1, ch - 1, 1, 1, bleedPx + cw, bleedPx + ch, bleedPx, bleedPx) // bottom-right
+    // Corners: stretch the corner pixel into the corner rectangles
+    ctx.drawImage(img, 0, 0, 1, 1, 0, 0, bleedXPx, bleedYPx) // top-left
+    ctx.drawImage(img, cw - 1, 0, 1, 1, bleedXPx + cw, 0, bleedXPx, bleedYPx) // top-right
+    ctx.drawImage(img, 0, ch - 1, 1, 1, 0, bleedYPx + ch, bleedXPx, bleedYPx) // bottom-left
+    ctx.drawImage(img, cw - 1, ch - 1, 1, 1, bleedXPx + cw, bleedYPx + ch, bleedXPx, bleedYPx) // bottom-right
   }
 
   return canvas.toDataURL('image/png')

@@ -118,9 +118,9 @@ const cssVars = computed(() => {
 
 <style scoped>
 .grading-label-container {
-  /* 72mm x 22mm real-world print size, kept at this CSS ratio so export scales without distortion */
-  width: 825px;
-  height: 252px;
+  /* 68mm x 20mm real-world print size, kept at 816px x 240px (3.4:1 ratio) */
+  width: 816px;
+  height: 240px;
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -138,7 +138,7 @@ const cssVars = computed(() => {
   display: flex;
   position: relative;
   overflow: hidden;
-  padding: 20px;
+  padding: 16px 24px;
 }
 
 .gl-color-match-bg {
@@ -146,7 +146,7 @@ const cssVars = computed(() => {
   top: 0;
   right: -50px;
   bottom: 0;
-  width: 350px;
+  width: 310px;
   background-color: var(--theme-color);
   /* The diagonal cut on the left side of the colored area */
   transform: skewX(-20deg);
@@ -165,12 +165,12 @@ const cssVars = computed(() => {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-left: 10px;
+  padding-left: 8px;
 }
 
 .gl-set-name {
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: #d4af37; /* Gold */
   letter-spacing: 2px;
@@ -180,28 +180,28 @@ const cssVars = computed(() => {
 
 .gl-card-name {
   font-family: var(--font-heading);
-  font-size: 3rem;
+  font-size: 2.6rem;
   font-weight: 900;
   color: #fff;
   letter-spacing: 1px;
-  line-height: 1.1;
+  line-height: 1.05;
   text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
 }
 
 .gl-card-subname {
   font-family: var(--font-body);
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: #d4af37; /* Gold */
   letter-spacing: 1px;
   text-transform: uppercase;
-  margin-top: 5px;
+  margin-top: 4px;
 }
 
 .gl-grade-area {
   position: relative;
   z-index: 2;
-  width: 250px;
+  width: 210px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -211,7 +211,7 @@ const cssVars = computed(() => {
 
 .gl-grade-number {
   font-family: 'Inter', sans-serif;
-  font-size: 6rem;
+  font-size: 5rem;
   font-weight: 900;
   color: #fff;
   line-height: 0.9;
@@ -220,28 +220,28 @@ const cssVars = computed(() => {
 
 .gl-grade-text {
   font-family: 'Inter', sans-serif;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 800;
   color: #fff;
   letter-spacing: 2px;
   text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
-  margin-top: 5px;
+  margin-top: 4px;
 }
 
 .gl-bottom-section {
-  height: 45px;
+  height: 40px;
   background-color: #fff;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 0 20px;
+  padding: 0 28px;
   box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
   z-index: 3;
 }
 
 .gl-barcode {
   display: flex;
-  height: 20px;
+  height: 18px;
   align-items: stretch;
   justify-self: start;
 }
@@ -260,10 +260,10 @@ const cssVars = computed(() => {
 
 .gl-cert-number {
   font-family: 'Inter', sans-serif;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 800;
   color: #000;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   justify-self: end;
 }
 </style>
